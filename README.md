@@ -61,6 +61,7 @@ Any normal PostgreSQL and MongoDB work; only the addresses in `.env` change. `py
 | Command | What it does |
 |---------|--------------|
 | `python app.py all` | Recreate tables, seed mock data, run the 8 test cases + 2 normal calls through the real graph, publish tomorrow's schedule, fill from the waiting list, test the double-booking guard, write `results/` |
+| `python app.py demo` | Clean readable report for the demo video: runs all 10 calls and prints each one with transcript, checks and PASS/FAIL, then the test case summary, waiting list, schedule, MongoDB handoffs, double-booking guard and final result. Flags: `--pause` (wait for Enter between sections), `--pause-each` (also after each call), `--replay` (show saved `results/` instantly, no new calls), `--plain` (no colours) |
 | `python app.py interactive --visit 5` | Type as the customer on one visit (keypad digits or free text). Commands inside: `/status`, `/schedule`, `/build`, `/quit` |
 | `python app.py status` | Show every visit status, its handoff count and the waiting list |
 | `python app.py queries` | Show the schedule by technician and the MongoDB human-handoff query |
@@ -69,6 +70,18 @@ Any normal PostgreSQL and MongoDB work; only the addresses in `.env` change. `py
 | `python scripts/export_langsmith_traces.py` | Export trace JSON after tracing has run with your key |
 | `psql ... -f db/queries.sql` | All demo SQL queries (schema, schedule, handoffs, waiting list, guard) |
 | `mongosh ... db/mongo_queries.js` | All demo MongoDB queries (transcript doc, extracted doc, handoff cases) |
+
+## Recording the demo video
+
+The demo command prints a readable report for screen recording. The full shot list and talk track are in `docs/DEMO_SCRIPT.md`.
+
+```bash
+python app.py demo --pause                # live run; wait for Enter between sections
+python app.py demo --replay --pause       # saved results; instant; best for a 3-minute video
+python app.py demo --replay --plain       # no colours, prints everything at once
+```
+
+The report shows, in order: every call (customer turns, Priya's reply, checks, PASS/FAIL), the test case summary, waiting list decisions, tomorrow's schedule by technician, the MongoDB human-handoff cases, the double-booking guard, and the final result. A live run takes about one minute because each call uses real LLM calls; `--replay` reads the files in `results/` and is instant. Use a terminal about 120 columns wide with a large font for the recording.
 
 ## Architecture (short)
 
@@ -227,7 +240,7 @@ Not done or not verified:
 
 1. **Problem and scope (1 min):** read the top of this README.
 2. **Flow diagram (3 min):** `docs/flow_diagram.png` and `agents/graph.py`; show the node list and the conditional entry/edges.
-3. **Live run (4 min):** `python app.py all`, then `python app.py interactive --visit 9` and type a confirmation.
+3. **Live run (4 min):** `python app.py demo --replay` to show all calls and results in a readable report, then `python app.py interactive --visit 9` and type a confirmation.
 4. **Agents and LLM (4 min):** `agents/calling_agent.py`, `agents/detail_agent.py`, `agents/llm.py` (schema, JSON mode, parser, fallback), `agents/rag_agent.py` (retriever, handoff flag).
 5. **Decision and data (5 min):** `agents/decision_agent.py`, `db/schema.sql`, `results/schedule_by_technician.txt`, `results/waiting_list_decisions.json`, `results/double_booking_guard.txt`, `results/mongo_queries.json`.
 6. **Tests and limits (3 min):** `results/test_results.md`, `docs/integration_design.md`, and the honest "not done" list above.

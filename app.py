@@ -3,6 +3,8 @@
 
 Usage:
   python app.py all                     Seed DB, run all 10 calls, build schedule, write results
+  python app.py demo                    Live run with a clean, readable report (best for the video)
+  python app.py demo --pause --replay   Readable report of saved results, stop for Enter between sections
   python app.py interactive --visit 5   Play the customer yourself on one visit
   python app.py status                  Show visit statuses, waiting list and schedule
   python app.py reset                   Recreate the tables and mock data, clear MongoDB
@@ -84,6 +86,9 @@ def main(argv: list[str]) -> int:
     if cmd == "all":
         from runner.run_all import main as run_all_main
         return run_all_main()
+    if cmd == "demo":
+        from runner.demo import main as demo_main
+        return demo_main(argv[2:])
     if cmd == "interactive":
         from runner.interactive import main as interactive_main
         vid = int(argv[argv.index("--visit") + 1]) if "--visit" in argv else 1

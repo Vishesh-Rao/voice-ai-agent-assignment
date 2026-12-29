@@ -35,7 +35,7 @@
         "lang": "en"
       }
     ],
-    "created_at": "2026-12-29T18:58:48.861200+00:00"
+    "created_at": "2026-12-29T19:09:59.382680+00:00"
   },
   {
     "call_id": "call-case2-visit2",
@@ -55,7 +55,7 @@
         "lang": "en"
       }
     ],
-    "created_at": "2026-12-29T18:58:49.217707+00:00"
+    "created_at": "2026-12-29T19:09:59.852510+00:00"
   },
   {
     "call_id": "call-case3-visit3",
@@ -93,7 +93,7 @@
         "lang": "en"
       }
     ],
-    "created_at": "2026-12-29T18:58:51.590529+00:00"
+    "created_at": "2026-12-29T19:10:02.226330+00:00"
   },
   {
     "call_id": "call-case4-visit4",
@@ -131,7 +131,7 @@
         "lang": "en"
       }
     ],
-    "created_at": "2026-12-29T18:58:55.950334+00:00"
+    "created_at": "2026-12-29T19:10:09.809647+00:00"
   },
   {
     "call_id": "call-case5-visit5",
@@ -170,7 +170,7 @@
       },
       {
         "speaker": "agent",
-        "text": "What time slot would you prefer tomorrow? We have 9 to 11 AM, 11 AM to 1 PM, 2 to 4 PM, and 4 to 6 PM.",
+        "text": "Thank you. I have noted your request for 'not clear'. I cannot fix an exact slot right now, so a team member will call you to confirm the time. Your current visit at 4 to 6 PM is still held.",
         "lang": "en"
       },
       {
@@ -192,7 +192,7 @@
         "lang": "en"
       }
     ],
-    "created_at": "2026-12-29T18:59:02.619436+00:00"
+    "created_at": "2026-12-29T19:10:16.363693+00:00"
   },
   {
     "call_id": "call-case6-visit6",
@@ -230,7 +230,7 @@
         "lang": "en"
       }
     ],
-    "created_at": "2026-12-29T18:59:06.482821+00:00"
+    "created_at": "2026-12-29T19:10:18.639959+00:00"
   },
   {
     "call_id": "call-case7-visit7",
@@ -273,7 +273,7 @@
       },
       {
         "speaker": "agent",
-        "text": "The inspection visit costs 299 rupees. The exact repair price depends on the inspection and parts needed, so I cannot give a final quote.",
+        "text": "I cannot confirm the final repair cost. The exact price depends on the inspection and the parts needed. I will ask a team member to call you back with a written quote.",
         "lang": "en"
       },
       {
@@ -282,7 +282,7 @@
         "lang": "en"
       }
     ],
-    "created_at": "2026-12-29T18:59:10.874876+00:00"
+    "created_at": "2026-12-29T19:10:24.276768+00:00"
   },
   {
     "call_id": "call-case8-visit8",
@@ -311,7 +311,7 @@
         "lang": "en"
       }
     ],
-    "created_at": "2026-12-29T18:59:13.887675+00:00"
+    "created_at": "2026-12-29T19:10:27.514902+00:00"
   },
   {
     "call_id": "call-extra-visit9",
@@ -358,7 +358,7 @@
         "lang": "en"
       }
     ],
-    "created_at": "2026-12-29T18:59:17.783583+00:00"
+    "created_at": "2026-12-29T19:10:31.436560+00:00"
   },
   {
     "call_id": "call-extra-visit10",
@@ -405,6 +405,6 @@
         "lang": "hi"
       }
     ],
-    "created_at": "2026-12-29T18:59:24.467494+00:00"
+    "created_at": "2026-12-29T19:10:40.975030+00:00"
   }
 ]

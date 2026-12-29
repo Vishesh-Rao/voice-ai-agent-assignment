@@ -5,7 +5,7 @@
     "filter": {
       "human_handoff": true
     },
-    "count": 6,
+    "count": 7,
     "results": [
       {
         "visit_id": 8,
@@ -13,7 +13,7 @@
         "action": "handoff_do_not_call",
         "reason": "Customer said 'Do not call me again.'. Number added to the do-not-call list; no more calls from the phone agent. Human to contact by SMS about tomorrow's visit.",
         "handoff_category": "do_not_call",
-        "created_at": "2026-12-29T18:59:13.864426+00:00"
+        "created_at": "2026-12-29T19:10:27.493608+00:00"
       },
       {
         "visit_id": 7,
@@ -21,7 +21,7 @@
         "action": "handoff_price_question",
         "reason": "Customer asked: 'How much will the repair cost?' — pricing question: the agent can share the inspection fee and typical range but cannot confirm the final repair cost; human to call with a written quote. The visit stays confirmed.",
         "handoff_category": "price_question",
-        "created_at": "2026-12-29T18:59:10.848116+00:00"
+        "created_at": "2026-12-29T19:10:24.254201+00:00"
       },
       {
         "visit_id": 6,
@@ -29,7 +29,7 @@
         "action": "handoff_urgent_safety",
         "reason": "URGENT SAFETY: customer reported a safety risk on visit 6: 'There is a burning smell coming from the dishwasher.'. Visit escalated; human team to call back within 15 minutes.",
         "handoff_category": "urgent_safety",
-        "created_at": "2026-12-29T18:59:06.460210+00:00"
+        "created_at": "2026-12-29T19:10:18.503768+00:00"
       },
       {
         "visit_id": 5,
@@ -37,7 +37,15 @@
         "action": "handoff_full_slot",
         "reason": "Requested slot 11 AM to 1 PM is full for cooking. Alternatives (9 to 11 AM, 2 to 4 PM, 4 to 6 PM) were offered and declined. Customer added to waiting list entry #5. Current visit at 4 to 6 PM stays held; human to call about the waiting list.",
         "handoff_category": "full_slot",
-        "created_at": "2026-12-29T18:59:02.596413+00:00"
+        "created_at": "2026-12-29T19:10:16.341405+00:00"
+      },
+      {
+        "visit_id": 5,
+        "agent": "detail_agent",
+        "action": "handoff_unclear_details",
+        "reason": "Customer asked to change the time of visit 5 but the time is unclear: 'The microwave is not heating. Landmark is near City Mall.'. Problem and landmark were noted. Human to call and agree an exact slot.",
+        "handoff_category": "unclear_details",
+        "created_at": "2026-12-29T19:10:11.588045+00:00"
       },
       {
         "visit_id": 4,
@@ -45,7 +53,7 @@
         "action": "handoff_unclear_details",
         "reason": "Customer asked to change the time of visit 4 but the time is unclear: 'after lunch, maybe'. Problem and landmark were noted. Human to call and agree an exact slot.",
         "handoff_category": "unclear_details",
-        "created_at": "2026-12-29T18:58:55.926513+00:00"
+        "created_at": "2026-12-29T19:10:09.672521+00:00"
       },
       {
         "visit_id": 1,
@@ -53,7 +61,7 @@
         "action": "handoff_wrong_key",
         "reason": "Customer pressed invalid menu key(s) 7, 7 2 times and could not choose an option. Human to call the customer back.",
         "handoff_category": "wrong_key",
-        "created_at": "2026-12-29T18:58:48.838869+00:00"
+        "created_at": "2026-12-29T19:09:59.251808+00:00"
       }
     ]
   },
@@ -98,7 +106,7 @@
       },
       {
         "speaker": "agent",
-        "text": "The inspection visit costs 299 rupees. The exact repair price depends on the inspection and parts needed, so I cannot give a final quote.",
+        "text": "I cannot confirm the final repair cost. The exact price depends on the inspection and the parts needed. I will ask a team member to call you back with a written quote.",
         "lang": "en"
       },
       {
@@ -107,7 +115,7 @@
         "lang": "en"
       }
     ],
-    "created_at": "2026-12-29T18:59:10.874876+00:00"
+    "created_at": "2026-12-29T19:10:24.276768+00:00"
   },
   "one_saved_extracted_json_document": {
     "call_id": "call-case7-visit7",
@@ -132,6 +140,6 @@
       "slot_end": "13:00",
       "technician_name": "Anita Sharma"
     },
-    "created_at": "2026-12-29T18:59:10.875694+00:00"
+    "created_at": "2026-12-29T19:10:24.277521+00:00"
   }
 }

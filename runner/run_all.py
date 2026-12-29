@@ -159,37 +159,13 @@ def results_markdown(test_results: list[dict[str, Any]], visit_date: str) -> str
     return "\n".join(lines)
 
 
-def main() -> int:
+def write_result_files(visit_date: str, test_results: list[dict[str, Any]],
+                       decision: dict[str, Any], guard_text: str,
+                       schedule_rows: list[dict[str, Any]]) -> str:
+    """Write every result file in results/. Returns the schedule text."""
     RESULTS.mkdir(parents=True, exist_ok=True)
-
-    print("1) Creating tables and seeding mock data ...")
-    pg.init_db()
-    visit_date = pg.seed_db()
-    mongo.reset()
-    print(f"   visit date: {visit_date}")
-
-    print("2) Running the 8 test cases and 2 normal calls through the LangGraph app ...")
-    graph = build_graph()
-    test_results: list[dict[str, Any]] = []
-    for call in ALL_CALLS:
-        result = run_call(graph, call)
-        evaluated = evaluate_call(call)
-        evaluated["llm_used"] = bool(result.get("llm_used"))
-        test_results.append(evaluated)
-        label = evaluated["case"] if evaluated["case"] is not None else "extra"
-        print(f"   case {label}: visit {call['visit_id']} -> {evaluated['checks']['visit_status']['actual']} "
-              f"({'PASS' if evaluated['passed'] else 'FAIL'})")
-
-    print("3) Building tomorrow's schedule and filling free slots from the waiting list ...")
-    decision = build_tomorrow_schedule(visit_date)
-
-    print("4) Testing the double-booking guard ...")
-    guard_text = double_booking_demo(visit_date)
-
-    schedule_rows = pg.schedule_by_technician(visit_date)
     schedule_out = schedule_text(schedule_rows, visit_date)
 
-    # --- Write result files -------------------------------------------------
     (RESULTS / "test_results.json").write_text(
         json.dumps({"visit_date": visit_date, "results": test_results}, ensure_ascii=False, indent=2, default=str),
         encoding="utf-8",
@@ -231,10 +207,57 @@ def main() -> int:
     (RESULTS / "waiting_list_decisions.json").write_text(
         json.dumps(waiting, ensure_ascii=False, indent=2, default=str), encoding="utf-8"
     )
+    return schedule_out
 
+
+def execute_all(progress=None) -> dict[str, Any]:
+    """Seed the databases, run all calls, build the schedule, test the guard and write results."""
+    RESULTS.mkdir(parents=True, exist_ok=True)
+    pg.init_db()
+    visit_date = pg.seed_db()
+    mongo.reset()
+    graph = build_graph()
+    test_results: list[dict[str, Any]] = []
+    for call in ALL_CALLS:
+        result = run_call(graph, call)
+        evaluated = evaluate_call(call)
+        evaluated["llm_used"] = bool(result.get("llm_used"))
+        test_results.append(evaluated)
+        if progress is not None:
+            progress(call, evaluated, result)
+    decision = build_tomorrow_schedule(visit_date)
+    guard_text = double_booking_demo(visit_date)
+    schedule_rows = pg.schedule_by_technician(visit_date)
+    schedule_out = write_result_files(visit_date, test_results, decision, guard_text, schedule_rows)
+    return {
+        "visit_date": visit_date,
+        "test_results": test_results,
+        "decision": decision,
+        "guard_text": guard_text,
+        "schedule_rows": schedule_rows,
+        "schedule_text": schedule_out,
+    }
+
+
+def main() -> int:
+    print("1) Creating tables and seeding mock data ...")
+    print("2) Running the 8 test cases and 2 normal calls through the LangGraph app ...")
+
+    def _progress(call, evaluated, result):
+        label = evaluated["case"] if evaluated["case"] is not None else "extra"
+        print(f"   case {label}: visit {call['visit_id']} -> {evaluated['checks']['visit_status']['actual']} "
+              f"({'PASS' if evaluated['passed'] else 'FAIL'})")
+
+    data = execute_all(progress=_progress)
+    print(f"   visit date: {data['visit_date']}")
+    print("3) Built tomorrow's schedule and filled free slots from the waiting list ...")
+    print("4) Tested the double-booking guard ...")
+
+    test_results = data["test_results"]
+    decision = data["decision"]
     passed = sum(1 for r in test_results if r["passed"])
     print(f"\nTest cases passed: {passed}/{len(test_results)}")
-    print(f"Final schedule rows: {len(schedule_rows)} "
+    print(f"Final schedule rows: {len(data['schedule_rows'])} "
           f"({len(decision['booking_rows'])} from bookings, {len(decision['filled'])} from waiting list)")
     print(f"Result files written to: {RESULTS}")
     return 0 if passed == len(test_results) else 1
