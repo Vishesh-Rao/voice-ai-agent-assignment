@@ -30,19 +30,25 @@ def advance(s: dict[str, Any], u: Optional[TurnUnderstanding] = None, mode: str 
         ud = u.details
         skip_details = u.intent in ("cancel", "do_not_call", "question") or u.safety_risk
         if not skip_details:
+            last_q = s.get("last_question")
+            # True when the customer is answering the problem or landmark question:
+            # time words from that turn must not mark the visit as "unclear time".
+            detail_answer = ((last_q == "ask_problem" and bool(ud.appliance_and_problem))
+                             or (last_q == "ask_landmark" and bool(ud.address_landmark)))
             # Keep the first clear answer for each field; a later turn must not overwrite it.
             if ud.appliance_and_problem and not d.get("appliance_and_problem"):
                 d["appliance_and_problem"] = ud.appliance_and_problem
             if ud.address_landmark and (not d.get("address_landmark")
-                                        or s.get("last_question") == "ask_landmark"):
+                                        or last_q == "ask_landmark"):
                 d["address_landmark"] = ud.address_landmark
             if ud.preferred_slot:
                 d["preferred_slot"] = ud.preferred_slot
                 d["preferred_time_unclear"] = False
-            if ud.preferred_time_text:
-                d["preferred_time_text"] = ud.preferred_time_text
-            if ud.preferred_time_unclear and not d.get("preferred_slot"):
-                d["preferred_time_unclear"] = True
+            if not detail_answer:
+                if ud.preferred_time_text:
+                    d["preferred_time_text"] = ud.preferred_time_text
+                if ud.preferred_time_unclear and not d.get("preferred_slot"):
+                    d["preferred_time_unclear"] = True
         if mode == "llm":
             s["llm_used"] = True
         if u.language == "hi":
