@@ -1,0 +1,100 @@
+{
+ "voice": "en-US-AriaNeural",
+ "rate": "-2%",
+ "audio": "demo_narration.mp3",
+ "duration": 173.11,
+ "fps": 30,
+ "scenes": [
+  {
+   "image": "00_title.png",
+   "start": 0.0,
+   "end": 28.34,
+   "audio_seconds": 27.34,
+   "pause_after": 1.0
+  },
+  {
+   "image": "01_arch.png",
+   "start": 28.34,
+   "end": 69.95,
+   "audio_seconds": 41.11,
+   "pause_after": 0.5
+  },
+  {
+   "image": "02_case1.png",
+   "start": 69.95,
+   "end": 86.54,
+   "audio_seconds": 15.79,
+   "pause_after": 0.8
+  },
+  {
+   "image": "03_case5.png",
+   "start": 86.54,
+   "end": 97.73,
+   "audio_seconds": 10.39,
+   "pause_after": 0.8
+  },
+  {
+   "image": "04_case7.png",
+   "start": 97.73,
+   "end": 111.19,
+   "audio_seconds": 12.46,
+   "pause_after": 1.0
+  },
+  {
+   "image": "05_case10.png",
+   "start": 111.19,
+   "end": 115.61,
+   "audio_seconds": 3.22,
+   "pause_after": 1.2
+  },
+  {
+   "image": "06_summary.png",
+   "start": 115.61,
+   "end": 121.31,
+   "audio_seconds": 2.5,
+   "pause_after": 3.2
+  },
+  {
+   "image": "08_schedule.png",
+   "start": 121.31,
+   "end": 130.32,
+   "audio_seconds": 7.01,
+   "pause_after": 2.0
+  },
+  {
+   "image": "07_waiting.png",
+   "start": 130.32,
+   "end": 137.69,
+   "audio_seconds": 6.17,
+   "pause_after": 1.2
+  },
+  {
+   "image": "09_mongo.png",
+   "start": 137.69,
+   "end": 144.53,
+   "audio_seconds": 5.04,
+   "pause_after": 1.8
+  },
+  {
+   "image": "10_guard.png",
+   "start": 144.53,
+   "end": 153.14,
+   "audio_seconds": 7.61,
+   "pause_after": 1.0
+  },
+  {
+   "image": "11_result.png",
+   "start": 153.14,
+   "end": 162.86,
+   "audio_seconds": 7.92,
+   "pause_after": 1.8
+  },
+  {
+   "image": "12_close.png",
+   "start": 162.86,
+   "end": 173.11,
+   "audio_seconds": 7.25,
+   "pause_after": 3.0
+  }
+ ]
+}

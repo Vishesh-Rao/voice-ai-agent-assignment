@@ -320,16 +320,19 @@ def parse_sections(text: str) -> dict[str, list[str]]:
     lines = text.splitlines()
     sections: dict[str, list[str]] = {}
     current = None
-    for i, line in enumerate(lines):
-        if set(line.strip()) == {"="} and len(line.strip()) > 10:
-            # heading line comes next
-            if i + 1 < len(lines) and i + 2 < len(lines) and set(lines[i + 2].strip()) == {"="}:
-                heading = lines[i + 1].strip()
-                current = heading
-                sections[current] = [lines[i], lines[i + 1], lines[i + 2]]
+    i = 0
+    while i < len(lines):
+        line = lines[i]
+        if (set(line.strip()) == {"="} and len(line.strip()) > 10 and i + 2 < len(lines)
+                and set(lines[i + 2].strip()) == {"="}):
+            # banner line, heading line, banner line: keep all three once
+            current = lines[i + 1].strip()
+            sections[current] = [lines[i], lines[i + 1], lines[i + 2]]
+            i += 3
             continue
         if current is not None:
             sections[current].append(line)
+        i += 1
     for key in sections:
         while sections[key] and not sections[key][-1].strip():
             sections[key].pop()

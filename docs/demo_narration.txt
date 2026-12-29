@@ -1,0 +1,25 @@
+Hi. This is a voice AI agent for QuickFix Home Appliances. It calls tomorrow's customers to confirm repair visits. It understands Hindi, English and Hinglish. It can cancel or reschedule a visit, offer another slot, manage a waiting list, answer FAQs, and pass urgent or unclear cases to a human. The demo uses text instead of a phone call.
+
+The app uses LangGraph with five agents. The calling agent plays the greeting and IVR menu. The detail agent uses LangChain and an LLM to turn replies into typed JSON. The RAG agent answers FAQ questions from a small retriever. The decision agent checks skills and free slots and builds the final schedule. Human handoff records cases for the team. PostgreSQL keeps visits, the waiting list, call responses and the schedule, with a unique index that stops double booking. MongoDB keeps transcripts, extracted JSON and decision logs.
+
+Now the test cases. One command runs the eight test cases and two normal confirmations. Case one: the customer presses seven twice. The agent records a wrong key and sends the visit to a human.
+
+Case five: the customer wants a full eleven AM slot. The agent offers other slots. He declines and joins the waiting list.
+
+Case seven: the customer asks the repair cost. The agent shares the inspection fee, cannot confirm the final price, keeps the visit confirmed, and passes a quote to a human.
+
+Case ten is a confirmation in Hindi.
+
+All ten calls pass.
+
+The decision agent then publishes tomorrow's schedule by technician and fills free slots from the waiting list.
+
+Three customers get slots. Two stay waiting because eleven AM is full.
+
+In MongoDB, a query finds the six cases sent to a human.
+
+PostgreSQL blocked a double booking: the insert failed with a unique violation for the same technician and slot.
+
+The repository has the code, README, flow diagram, integration design, training examples and results.
+
+Next steps are a real phone line and LangSmith traces with your own keys. Thank you for watching.
