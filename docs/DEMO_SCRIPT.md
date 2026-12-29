@@ -1,6 +1,6 @@
 # 3-minute demo video script
 
-Status: **the video is not recorded.** This script tells you exactly what to show and say while you record your screen with Windows Game Bar (`Win + G`) or OBS Studio.
+Status: **a recorded video is in `docs/demo_video.mp4`** (2 min 53 s, 1920x1080, with voiceover). It is built from slides of the saved real results, not a live screen capture; see the README "Demo video" section. This script is for a live screen recording if you want one, for example with Windows Game Bar (`Win + G`) or OBS Studio.
 
 The new terminal command `python app.py demo` does the showing for you. It runs or replays all 10 calls and prints each call in a readable block: customer turns, Priya's replies, the checks and PASS / FAIL. Then it prints the test case summary, waiting list decisions, tomorrow's schedule, the MongoDB handoff list and the double-booking guard.
 

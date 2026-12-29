@@ -21,7 +21,7 @@ The demo is a **text simulation** of the phone call, as the assignment allows: a
 | 10 training examples (JSONL) | `data/training_examples.jsonl` |
 | Flow diagram | `docs/flow_diagram.md`, `docs/flow_diagram.png` |
 | One-page integration design | `docs/integration_design.md`, `docs/integration_design.png`, `integration_design.md` |
-| 3-minute demo video | **Not recorded.** Full shot list and talk track in `docs/DEMO_SCRIPT.md` |
+| Demo video (2 min 53 s, 1080p, voiceover) | `docs/demo_video.mp4`. Slides: `docs/demo_slides/`; narration text: `docs/demo_narration.txt`; timeline: `docs/demo_timeline.json`; live screen-recording script: `docs/DEMO_SCRIPT.md` |
 
 ## Quick start
 
@@ -67,13 +67,17 @@ Any normal PostgreSQL and MongoDB work; only the addresses in `.env` change. `py
 | `python app.py queries` | Show the schedule by technician and the MongoDB human-handoff query |
 | `python app.py reset` | Recreate tables, seed mock data, clear MongoDB collections |
 | `python scripts/make_diagrams.py` | Redraw `docs/flow_diagram.png` and `docs/integration_design.png` |
+| `python scripts/make_video_slides.py` | Render the 13 demo video slides in `docs/demo_slides/` from the real run data |
+| `python scripts/make_narration.py` | Make the narration audio (`docs/demo_narration.mp3`) and the scene timeline (`docs/demo_timeline.json`) with edge-tts |
 | `python scripts/export_langsmith_traces.py` | Export trace JSON after tracing has run with your key |
 | `psql ... -f db/queries.sql` | All demo SQL queries (schema, schedule, handoffs, waiting list, guard) |
 | `mongosh ... db/mongo_queries.js` | All demo MongoDB queries (transcript doc, extracted doc, handoff cases) |
 
-## Recording the demo video
+## Demo video
 
-The demo command prints a readable report for screen recording. The full shot list and talk track are in `docs/DEMO_SCRIPT.md`.
+**Recorded video: `docs/demo_video.mp4`** - 2 min 53 s, 1920x1080, 30 fps, with voiceover (MP4, H.264 + AAC). It shows 13 slides with the real run results: architecture, four key test cases (wrong key, full slot, price question, Hindi confirmation), the 10/10 summary, waiting list decisions, tomorrow's schedule, the MongoDB handoff list, the PostgreSQL double-booking guard, and the final result. The video is rendered from the saved results, not a live screen capture: the slides are made by `scripts/make_video_slides.py`, timed and narrated in the Freebuff video editor, and the narration (`docs/demo_narration.txt`) is generated with edge-tts and mixed onto the exported video with ffmpeg.
+
+For a live terminal recording, the demo command prints a readable report; the shot list and talk track are in `docs/DEMO_SCRIPT.md`.
 
 ```bash
 python app.py demo --pause                # live run; wait for Enter between sections
@@ -232,7 +236,7 @@ Checked on this machine with the real services:
 Not done or not verified:
 
 - **LangSmith traces:** no API key was available here, so no trace was created or shared. The wiring is ready; `results/langsmith_traces.md` gives the 4 steps to produce two traces and `scripts/export_langsmith_traces.py` exports them.
-- **3-minute demo video:** not recorded. `docs/DEMO_SCRIPT.md` is the exact script.
+- **Demo video:** recorded as `docs/demo_video.mp4` (2:53, 1080p, voiceover), built from slides of the saved real results, not a live screen capture. The narration is synthetic speech (edge-tts voice `en-US-AriaNeural`). `docs/DEMO_SCRIPT.md` is still the script for a live screen recording.
 - **Real phone line:** not connected (text simulation only, as allowed). Telephony providers are named in the integration design only.
 - **`db/mongo_queries.js` with `mongosh`:** the file was written but `mongosh` is not installed on this machine; the same queries were run from Python (`db/mongo.py`) and saved in `results/mongo_queries.json`.
 
