@@ -14,7 +14,7 @@ The demo is a **text simulation** of the phone call, as the assignment allows: a
 | LangGraph graph | `agents/graph.py` (5 nodes, conditional routing, one thread per call) |
 | LangChain model, prompts, structured output | `agents/llm.py` (`ChatOpenAI`, `ChatPromptTemplate`, `PydanticOutputParser`, Pydantic schema `TurnUnderstanding`) |
 | RAG over self-written FAQ + price list | `knowledge_base/faq.md`, `knowledge_base/price_list.md`, `agents/rag_agent.py`, `prompts/rag_answer.txt` |
-| LangSmith tracing | Wired in `config.py` / `.env`; steps in `results/langsmith_traces.md` (traces not created yet - see "Not done" below) |
+| LangSmith traces | **Done:** two shared traces from the recorded run (Case 5: LLM time extraction + slot decision; Case 7: RAG price answer + price handoff). Share links, hosted links and run ids: `results/langsmith_traces.md`; exported run trees: `results/langsmith_trace_case5.json`, `results/langsmith_trace_case7.json` |
 | PostgreSQL schema and SQL | `db/schema.sql`, `db/postgres.py`, `db/queries.sql` |
 | MongoDB collections and queries | `db/mongo.py`, `db/mongo_queries.js`, `results/mongo_queries.json` |
 | 8 test cases + results | `data/scenarios.py`, `results/test_results.md`, `results/test_results.json` |
@@ -69,7 +69,7 @@ Any normal PostgreSQL and MongoDB work; only the addresses in `.env` change. `py
 | `python scripts/make_diagrams.py` | Redraw `docs/flow_diagram.png` and `docs/integration_design.png` |
 | `python scripts/make_video_slides.py` | Render the 13 demo video slides in `docs/demo_slides/` from the real run data |
 | `python scripts/make_narration.py` | Make the narration audio (`docs/demo_narration.mp3`) and the scene timeline (`docs/demo_timeline.json`) with edge-tts |
-| `python scripts/export_langsmith_traces.py` | Export trace JSON after tracing has run with your key |
+| `python scripts/export_langsmith_traces.py` | Export the two LangSmith traces (Case 5 and Case 7) to `results/` as JSON, create public share links and write `results/langsmith_traces.md` |
 | `psql ... -f db/queries.sql` | All demo SQL queries (schema, schedule, handoffs, waiting list, guard) |
 | `mongosh ... db/mongo_queries.js` | All demo MongoDB queries (transcript doc, extracted doc, handoff cases) |
 
@@ -232,10 +232,10 @@ Checked on this machine with the real services:
 - `python app.py all` ran end to end with live PostgreSQL 17.2 and MongoDB 8.0.4, live LLM calls and RAG retrieval: 10/10 calls PASS, 12 schedule rows, waiting list filled as above, both double-booking inserts blocked.
 - MongoDB contents were read back with the real queries in `results/mongo_queries.json`.
 - The diagrams were generated and viewed.
+- LangSmith tracing ran with the real account key: `python app.py all` recorded all 10 calls as 33 graph-turn traces in project `voice-ai-agent`, still 10/10 PASS. Two traces are exported and shared: Case 5 (LLM time extraction + decision agent offering other slots) and Case 7 (RAG price answer + price handoff). Links and run ids are in `results/langsmith_traces.md`.
 
 Not done or not verified:
 
-- **LangSmith traces:** no API key was available here, so no trace was created or shared. The wiring is ready; `results/langsmith_traces.md` gives the 4 steps to produce two traces and `scripts/export_langsmith_traces.py` exports them.
 - **Demo video:** recorded as `docs/demo_video.mp4` (2:53, 1080p, voiceover), built from slides of the saved real results, not a live screen capture. The narration is synthetic speech (edge-tts voice `en-US-AriaNeural`). `docs/DEMO_SCRIPT.md` is still the script for a live screen recording.
 - **Real phone line:** not connected (text simulation only, as allowed). Telephony providers are named in the integration design only.
 - **`db/mongo_queries.js` with `mongosh`:** the file was written but `mongosh` is not installed on this machine; the same queries were run from Python (`db/mongo.py`) and saved in `results/mongo_queries.json`.

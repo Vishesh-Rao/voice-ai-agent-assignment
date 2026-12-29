@@ -1,0 +1,1821 @@
+{
+  "call_id": "call-case7-visit7",
+  "description": "Case 7, turn 3: price question; the RAG agent answers from the price list and hands the final price to a human",
+  "project": "voice-ai-agent",
+  "exported_at": "2026-12-29T19:48:26+00:00",
+  "root_run_id": "01a2c353-8a56-74f1-a5cf-b48b3c4d27d2",
+  "run_count": 18,
+  "nodes_in_turn": [
+    "detail_agent",
+    "rag_agent",
+    "human_handoff"
+  ],
+  "shared_url": "https://smith.langchain.com/public/f37c8e61-672f-4773-949c-9014f2f9472e/r",
+  "hosted_url": "https://smith.langchain.com/o/c31fe4db-239a-4e6e-9691-1a03b1b18f95/projects/p/2b65c3c6-9016-4780-9d40-403eb0564749/r/01a2c353-8a56-74f1-a5cf-b48b3c4d27d2?trace_id=01a2c353-8a56-74f1-a5cf-b48b3c4d27d2&start_time=2026-12-29T19:42:41.750734",
+  "runs": [
+    {
+      "id": "01a2c353-8a56-74f1-a5cf-b48b3c4d27d2",
+      "trace_id": "01a2c353-8a56-74f1-a5cf-b48b3c4d27d2",
+      "parent_run_id": "",
+      "name": "LangGraph",
+      "run_type": "chain",
+      "status": "success",
+      "start_time": "2026-12-29 19:42:41.750734+00:00",
+      "end_time": "2026-12-29 19:42:43.905479+00:00",
+      "inputs": {
+        "customer_input": "How much will the repair cost?",
+        "no_answer": false,
+        "outbox": []
+      },
+      "outputs": {
+        "attempt_no": 1,
+        "call_id": "call-case7-visit7",
+        "call_outcome": null,
+        "call_outcome_from": null,
+        "customer_input": "How much will the repair cost?",
+        "decision": null,
+        "decision_action": null,
+        "details": {
+          "appliance_and_problem": "Oven not heating"
+        },
+        "handoff": {
+          "agent": "rag_agent",
+          "category": "price_question",
+          "customer_message": "I cannot confirm the final repair cost. A team member will call you with a quote.",
+          "prepend_answer": "The inspection visit costs 299 rupees. The exact repair price cannot be confirmed and requires a written quote from a human team member.",
+          "reason": "Customer asked: 'How much will the repair cost?' — pricing question: the agent can share the inspection fee and typical range but cannot confirm the final repair cost; human to call with a written quote. The visit stays confirmed.",
+          "visit_status": "confirmed"
+        },
+        "intent": "confirm",
+        "language": "en",
+        "last_question": null,
+        "llm_used": true,
+        "menu_attempts": 0,
+        "menu_key": "1",
+        "next_step": "end",
+        "no_answer": false,
+        "outbox": [
+          {
+            "lang": "en",
+            "speaker": "agent",
+            "text": "The inspection visit costs 299 rupees. The exact repair price cannot be confirmed and requires a written quote from a human team member."
+          },
+          {
+            "lang": "en",
+            "speaker": "agent",
+            "text": "I cannot confirm the final repair cost. A team member will call you with a quote."
+          }
+        ],
+        "outcome": "confirmed",
+        "pending_offer": null,
+        "question_text": "How much will the repair cost?",
+        "rag_answer": "The inspection visit costs 299 rupees. The exact repair price cannot be confirmed and requires a written quote from a human team member.",
+        "stage": "closed",
+        "transcript": [
+          {
+            "lang": "en",
+            "speaker": "agent",
+            "text": "Namaste, this is Priya from QuickFix Home Appliances. I am calling about tomorrow's repair visit for your Oven, booked for 11:00 to 13:00. Press 1 to confirm tomorrow's visit, press 2 to cancel, or press 3 to reschedule."
+          },
+          {
+            "speaker": "customer",
+            "text": "1"
+          },
+          {
+            "lang": "en",
+            "speaker": "agent",
+            "text": "Please tell me which appliance needs repair and what the problem is."
+          },
+          {
+            "speaker": "customer",
+            "text": "The oven is not heating."
+          },
+          {
+            "lang": "en",
+            "speaker": "agent",
+            "text": "Can you tell me a landmark or address detail for the visit?"
+          },
+          {
+            "speaker": "customer",
+            "text": "How much will the repair cost?"
+          },
+          {
+            "lang": "en",
+            "speaker": "agent",
+            "text": "The inspection visit costs 299 rupees. The exact repair price cannot be confirmed and requires a written quote from a human team member."
+          },
+          {
+            "lang": "en",
+            "speaker": "agent",
+            "text": "I cannot confirm the final repair cost. A team member will call you with a quote."
+          }
+        ],
+        "turn_no": 3,
+        "visit": {
+          "address": "9, Satellite Road, Ahmedabad",
+          "appliance": "Oven",
+          "customer_id": 7,
+          "customer_name": "Vikram Desai",
+          "decision_reason": null,
+          "do_not_call": false,
+          "original_slot_start": null,
+          "original_technician_id": null,
+          "phone": "+91-98100-10007",
+          "preferred_language": "en",
+          "problem": "Not heating",
+          "slot_end": "13:00",
+          "slot_start": "11:00",
+          "source": "booking",
+          "status": "pending_confirmation",
+          "technician_id": 2,
+          "technician_name": "Anita Sharma",
+          "technician_skills": [
+            "laundry",
+            "cooking"
+          ],
+          "updated_at": "2026-12-30T01:12:22.197115+05:30",
+          "visit_date": "2026-12-31",
+          "visit_id": 7
+        },
+        "visit_date": "2026-12-31",
+        "visit_id": 7,
+        "wrong_keys": []
+      },
+      "error": null,
+      "tags": [],
+      "hosted_url": "https://smith.langchain.com/o/c31fe4db-239a-4e6e-9691-1a03b1b18f95/projects/p/2b65c3c6-9016-4780-9d40-403eb0564749/r/01a2c353-8a56-74f1-a5cf-b48b3c4d27d2?trace_id=01a2c353-8a56-74f1-a5cf-b48b3c4d27d2&start_time=2026-12-29T19:42:41.750734"
+    },
+    {
+      "id": "01a2c353-8a58-7688-93a7-396ff591a179",
+      "trace_id": "01a2c353-8a56-74f1-a5cf-b48b3c4d27d2",
+      "parent_run_id": "01a2c353-8a56-74f1-a5cf-b48b3c4d27d2",
+      "name": "__start__",
+      "run_type": "chain",
+      "status": "success",
+      "start_time": "2026-12-29 19:42:41.752552+00:00",
+      "end_time": "2026-12-29 19:42:41.753491+00:00",
+      "inputs": {
+        "customer_input": "How much will the repair cost?",
+        "no_answer": false,
+        "outbox": []
+      },
+      "outputs": {
+        "customer_input": "How much will the repair cost?",
+        "no_answer": false,
+        "outbox": []
+      },
+      "error": null,
+      "tags": [
+        "graph:step:9",
+        "langsmith:hidden"
+      ],
+      "hosted_url": "https://smith.langchain.com/o/c31fe4db-239a-4e6e-9691-1a03b1b18f95/projects/p/2b65c3c6-9016-4780-9d40-403eb0564749/r/01a2c353-8a58-7688-93a7-396ff591a179?trace_id=01a2c353-8a56-74f1-a5cf-b48b3c4d27d2&start_time=2026-12-29T19:42:41.752552"
+    },
+    {
+      "id": "01a2c353-8a59-77a5-9057-5b24252f3947",
+      "trace_id": "01a2c353-8a56-74f1-a5cf-b48b3c4d27d2",
+      "parent_run_id": "01a2c353-8a58-7688-93a7-396ff591a179",
+      "name": "entry_router",
+      "run_type": "chain",
+      "status": "success",
+      "start_time": "2026-12-29 19:42:41.753046+00:00",
+      "end_time": "2026-12-29 19:42:41.753339+00:00",
+      "inputs": {
+        "attempt_no": 1,
+        "call_id": "call-case7-visit7",
+        "call_outcome": null,
+        "call_outcome_from": null,
+        "customer_input": "How much will the repair cost?",
+        "decision": null,
+        "decision_action": null,
+        "details": {
+          "appliance_and_problem": "Oven not heating"
+        },
+        "handoff": null,
+        "intent": "confirm",
+        "language": "en",
+        "last_question": "ask_landmark",
+        "llm_used": true,
+        "menu_attempts": 0,
+        "menu_key": "1",
+        "next_step": "end",
+        "no_answer": false,
+        "outbox": [],
+        "outcome": null,
+        "pending_offer": null,
+        "question_text": null,
+        "rag_answer": null,
+        "stage": "details",
+        "transcript": [
+          {
+            "lang": "en",
+            "speaker": "agent",
+            "text": "Namaste, this is Priya from QuickFix Home Appliances. I am calling about tomorrow's repair visit for your Oven, booked for 11:00 to 13:00. Press 1 to confirm tomorrow's visit, press 2 to cancel, or press 3 to reschedule."
+          },
+          {
+            "speaker": "customer",
+            "text": "1"
+          },
+          {
+            "lang": "en",
+            "speaker": "agent",
+            "text": "Please tell me which appliance needs repair and what the problem is."
+          },
+          {
+            "speaker": "customer",
+            "text": "The oven is not heating."
+          },
+          {
+            "lang": "en",
+            "speaker": "agent",
+            "text": "Can you tell me a landmark or address detail for the visit?"
+          }
+        ],
+        "turn_no": 2,
+        "visit": {
+          "address": "9, Satellite Road, Ahmedabad",
+          "appliance": "Oven",
+          "customer_id": 7,
+          "customer_name": "Vikram Desai",
+          "decision_reason": null,
+          "do_not_call": false,
+          "original_slot_start": null,
+          "original_technician_id": null,
+          "phone": "+91-98100-10007",
+          "preferred_language": "en",
+          "problem": "Not heating",
+          "slot_end": "13:00",
+          "slot_start": "11:00",
+          "source": "booking",
+          "status": "pending_confirmation",
+          "technician_id": 2,
+          "technician_name": "Anita Sharma",
+          "technician_skills": [
+            "laundry",
+            "cooking"
+          ],
+          "updated_at": "2026-12-30T01:12:22.197115+05:30",
+          "visit_date": "2026-12-31",
+          "visit_id": 7
+        },
+        "visit_date": "2026-12-31",
+        "visit_id": 7,
+        "wrong_keys": []
+      },
+      "outputs": {
+        "output": "detail_agent"
+      },
+      "error": null,
+      "tags": [
+        "langsmith:hidden",
+        "seq:step:2"
+      ],
+      "hosted_url": "https://smith.langchain.com/o/c31fe4db-239a-4e6e-9691-1a03b1b18f95/projects/p/2b65c3c6-9016-4780-9d40-403eb0564749/r/01a2c353-8a59-77a5-9057-5b24252f3947?trace_id=01a2c353-8a56-74f1-a5cf-b48b3c4d27d2&start_time=2026-12-29T19:42:41.753046"
+    },
+    {
+      "id": "01a2c353-8a5a-75a3-b295-7d91961c52b8",
+      "trace_id": "01a2c353-8a56-74f1-a5cf-b48b3c4d27d2",
+      "parent_run_id": "01a2c353-8a56-74f1-a5cf-b48b3c4d27d2",
+      "name": "detail_agent",
+      "run_type": "chain",
+      "status": "success",
+      "start_time": "2026-12-29 19:42:41.754377+00:00",
+      "end_time": "2026-12-29 19:42:43.127183+00:00",
+      "inputs": {
+        "attempt_no": 1,
+        "call_id": "call-case7-visit7",
+        "call_outcome": null,
+        "call_outcome_from": null,
+        "customer_input": "How much will the repair cost?",
+        "decision": null,
+        "decision_action": null,
+        "details": {
+          "appliance_and_problem": "Oven not heating"
+        },
+        "handoff": null,
+        "intent": "confirm",
+        "language": "en",
+        "last_question": "ask_landmark",
+        "llm_used": true,
+        "menu_attempts": 0,
+        "menu_key": "1",
+        "next_step": "end",
+        "no_answer": false,
+        "outbox": [],
+        "outcome": null,
+        "pending_offer": null,
+        "question_text": null,
+        "rag_answer": null,
+        "stage": "details",
+        "transcript": [
+          {
+            "lang": "en",
+            "speaker": "agent",
+            "text": "Namaste, this is Priya from QuickFix Home Appliances. I am calling about tomorrow's repair visit for your Oven, booked for 11:00 to 13:00. Press 1 to confirm tomorrow's visit, press 2 to cancel, or press 3 to reschedule."
+          },
+          {
+            "speaker": "customer",
+            "text": "1"
+          },
+          {
+            "lang": "en",
+            "speaker": "agent",
+            "text": "Please tell me which appliance needs repair and what the problem is."
+          },
+          {
+            "speaker": "customer",
+            "text": "The oven is not heating."
+          },
+          {
+            "lang": "en",
+            "speaker": "agent",
+            "text": "Can you tell me a landmark or address detail for the visit?"
+          }
+        ],
+        "turn_no": 2,
+        "visit": {
+          "address": "9, Satellite Road, Ahmedabad",
+          "appliance": "Oven",
+          "customer_id": 7,
+          "customer_name": "Vikram Desai",
+          "decision_reason": null,
+          "do_not_call": false,
+          "original_slot_start": null,
+          "original_technician_id": null,
+          "phone": "+91-98100-10007",
+          "preferred_language": "en",
+          "problem": "Not heating",
+          "slot_end": "13:00",
+          "slot_start": "11:00",
+          "source": "booking",
+          "status": "pending_confirmation",
+          "technician_id": 2,
+          "technician_name": "Anita Sharma",
+          "technician_skills": [
+            "laundry",
+            "cooking"
+          ],
+          "updated_at": "2026-12-30T01:12:22.197115+05:30",
+          "visit_date": "2026-12-31",
+          "visit_id": 7
+        },
+        "visit_date": "2026-12-31",
+        "visit_id": 7,
+        "wrong_keys": []
+      },
+      "outputs": {
+        "attempt_no": 1,
+        "call_id": "call-case7-visit7",
+        "call_outcome": null,
+        "call_outcome_from": null,
+        "customer_input": "How much will the repair cost?",
+        "decision": null,
+        "decision_action": null,
+        "details": {
+          "appliance_and_problem": "Oven not heating"
+        },
+        "handoff": null,
+        "intent": "confirm",
+        "language": "en",
+        "last_question": "ask_landmark",
+        "llm_used": true,
+        "menu_attempts": 0,
+        "menu_key": "1",
+        "next_step": "rag_agent",
+        "no_answer": false,
+        "outbox": [],
+        "outcome": null,
+        "pending_offer": null,
+        "question_text": "How much will the repair cost?",
+        "rag_answer": null,
+        "stage": "details",
+        "transcript": [
+          {
+            "lang": "en",
+            "speaker": "agent",
+            "text": "Namaste, this is Priya from QuickFix Home Appliances. I am calling about tomorrow's repair visit for your Oven, booked for 11:00 to 13:00. Press 1 to confirm tomorrow's visit, press 2 to cancel, or press 3 to reschedule."
+          },
+          {
+            "speaker": "customer",
+            "text": "1"
+          },
+          {
+            "lang": "en",
+            "speaker": "agent",
+            "text": "Please tell me which appliance needs repair and what the problem is."
+          },
+          {
+            "speaker": "customer",
+            "text": "The oven is not heating."
+          },
+          {
+            "lang": "en",
+            "speaker": "agent",
+            "text": "Can you tell me a landmark or address detail for the visit?"
+          },
+          {
+            "speaker": "customer",
+            "text": "How much will the repair cost?"
+          }
+        ],
+        "turn_no": 3,
+        "visit": {
+          "address": "9, Satellite Road, Ahmedabad",
+          "appliance": "Oven",
+          "customer_id": 7,
+          "customer_name": "Vikram Desai",
+          "decision_reason": null,
+          "do_not_call": false,
+          "original_slot_start": null,
+          "original_technician_id": null,
+          "phone": "+91-98100-10007",
+          "preferred_language": "en",
+          "problem": "Not heating",
+          "slot_end": "13:00",
+          "slot_start": "11:00",
+          "source": "booking",
+          "status": "pending_confirmation",
+          "technician_id": 2,
+          "technician_name": "Anita Sharma",
+          "technician_skills": [
+            "laundry",
+            "cooking"
+          ],
+          "updated_at": "2026-12-30T01:12:22.197115+05:30",
+          "visit_date": "2026-12-31",
+          "visit_id": 7
+        },
+        "visit_date": "2026-12-31",
+        "visit_id": 7,
+        "wrong_keys": []
+      },
+      "error": null,
+      "tags": [
+        "graph:step:10"
+      ],
+      "hosted_url": "https://smith.langchain.com/o/c31fe4db-239a-4e6e-9691-1a03b1b18f95/projects/p/2b65c3c6-9016-4780-9d40-403eb0564749/r/01a2c353-8a5a-75a3-b295-7d91961c52b8?trace_id=01a2c353-8a56-74f1-a5cf-b48b3c4d27d2&start_time=2026-12-29T19:42:41.754377"
+    },
+    {
+      "id": "01a2c353-8a5a-75a3-b295-7d9280b3a048",
+      "trace_id": "01a2c353-8a56-74f1-a5cf-b48b3c4d27d2",
+      "parent_run_id": "01a2c353-8a5a-75a3-b295-7d91961c52b8",
+      "name": "RunnableSequence",
+      "run_type": "chain",
+      "status": "success",
+      "start_time": "2026-12-29 19:42:41.754786+00:00",
+      "end_time": "2026-12-29 19:42:43.099877+00:00",
+      "inputs": {
+        "customer_text": "How much will the repair cost?",
+        "known_details": "{\"appliance_and_problem\": \"Oven not heating\"}",
+        "last_question": "Can you tell me a landmark or address detail for the visit?",
+        "visit_context": "Customer: Vikram Desai. Tomorrow (2026-12-31) booked visit: 11:00 to 13:00 for Oven (Not heating) with technician Anita Sharma. Call progress: intent=confirm, stage=details."
+      },
+      "outputs": {
+        "output": {
+          "details": {
+            "appliance_and_problem": "Oven not heating",
+            "preferred_time_unclear": false
+          },
+          "intent": "question",
+          "language": "en",
+          "safety_risk": false,
+          "urgency": "normal"
+        }
+      },
+      "error": null,
+      "tags": [
+        "seq:step:1"
+      ],
+      "hosted_url": "https://smith.langchain.com/o/c31fe4db-239a-4e6e-9691-1a03b1b18f95/projects/p/2b65c3c6-9016-4780-9d40-403eb0564749/r/01a2c353-8a5a-75a3-b295-7d9280b3a048?trace_id=01a2c353-8a56-74f1-a5cf-b48b3c4d27d2&start_time=2026-12-29T19:42:41.754786"
+    },
+    {
+      "id": "01a2c353-8a5b-7126-b6fa-45d79a971703",
+      "trace_id": "01a2c353-8a56-74f1-a5cf-b48b3c4d27d2",
+      "parent_run_id": "01a2c353-8a5a-75a3-b295-7d9280b3a048",
+      "name": "ChatPromptTemplate",
+      "run_type": "prompt",
+      "status": "success",
+      "start_time": "2026-12-29 19:42:41.755155+00:00",
+      "end_time": "2026-12-29 19:42:41.755677+00:00",
+      "inputs": {
+        "customer_text": "How much will the repair cost?",
+        "known_details": "{\"appliance_and_problem\": \"Oven not heating\"}",
+        "last_question": "Can you tell me a landmark or address detail for the visit?",
+        "visit_context": "Customer: Vikram Desai. Tomorrow (2026-12-31) booked visit: 11:00 to 13:00 for Oven (Not heating) with technician Anita Sharma. Call progress: intent=confirm, stage=details."
+      },
+      "outputs": {
+        "output": {
+          "messages": [
+            {
+              "additional_kwargs": {},
+              "content": "You are the language-understanding step of a phone agent for a home appliance repair service in India.\nThe customer is answering a call about tomorrow's repair visit. The customer may speak English, Hindi or Hinglish.\nRead the customer message and the context. Then return ONE JSON object that follows the schema.\n\nRules:\n- intent \"confirm\": the customer accepts the visit.\n- intent \"cancel\": the customer cancels, refuses the visit, or first agrees and then changes their mind, for example says they will not be home.\n- intent \"reschedule\": the customer asks for a different day, a different time, or says to come at another time.\n- intent \"do_not_call\": the customer asks not to be called again.\n- intent \"question\": the customer asks about price, cost, warranty, timings, service area, payment methods or other company information.\n- intent \"other\": anything else, including plain answers to the agent's detail questions.\n- safety_risk: true if the customer reports a burning smell, smoke, sparks, a gas leak, an electric shock or fire.\n- preferred_slot: use one of the four windows ONLY when the customer clearly names a time. The windows are \"09:00-11:00\", \"11:00-13:00\", \"14:00-16:00\", \"16:00-18:00\".\n  A named hour maps to the window that contains it: 9 am or 10 am gives \"09:00-11:00\"; 11 am or 12 noon gives \"11:00-13:00\"; 2 pm or 3 pm gives \"14:00-16:00\"; 4 pm or 5 pm gives \"16:00-18:00\".\n  In Hindi, \"11 baje\" or \"11 बजे\" or \"11 in the morning\" gives \"11:00-13:00\"; \"shaam 4 baje\" or \"4 बजे\" gives \"16:00-18:00\"; \"subah 9 baje\" gives \"09:00-11:00\".\n- preferred_time_unclear: true when the time is vague or uncertain, for example \"after lunch, maybe\" or \"sometime in the evening\". Do not set this when the customer clearly named an hour.\n- Extract only what the customer says in THIS message. Do not guess.\n- \"appliance_and_problem\": the appliance name and the problem the customer describes, for example \"Microwave oven not heating\".\n- \"address_landmark\": a landmark, house number or address detail the customer gives. Null if the customer gives none.\n- language: \"hi\" for Devanagari Hindi, \"hinglish\" for Hindi words in Latin letters, \"en\" for English.\n\nContext about the visit:\nCustomer: Vikram Desai. Tomorrow (2026-12-31) booked visit: 11:00 to 13:00 for Oven (Not heating) with technician Anita Sharma. Call progress: intent=confirm, stage=details.\n\nDetails already known:\n{\"appliance_and_problem\": \"Oven not heating\"}\n\nThe last question the agent asked:\nCan you tell me a landmark or address detail for the visit?\n\nCustomer message:\nHow much will the repair cost?\n\nThe output should be formatted as a JSON instance that conforms to the JSON schema below.\n\nAs an example, for the schema {\"properties\": {\"foo\": {\"title\": \"Foo\", \"description\": \"a list of strings\", \"type\": \"array\", \"items\": {\"type\": \"string\"}}}, \"required\": [\"foo\"]}\nthe object {\"foo\": [\"bar\", \"baz\"]} is a well-formatted instance of the schema. The object {\"properties\": {\"foo\": [\"bar\", \"baz\"]}} is not well-formatted.\n\nHere is the output schema:\n```\n{\"$defs\": {\"ExtractedDetails\": {\"properties\": {\"appliance_and_problem\": {\"anyOf\": [{\"type\": \"string\"}, {\"type\": \"null\"}], \"default\": null, \"description\": \"Appliance name and the problem, for example 'Microwave oven not heating'. Null if not given.\", \"title\": \"Appliance And Problem\"}, \"address_landmark\": {\"anyOf\": [{\"type\": \"string\"}, {\"type\": \"null\"}], \"default\": null, \"description\": \"Landmark, house number or address detail from the customer. Null if not given.\", \"title\": \"Address Landmark\"}, \"preferred_time_text\": {\"anyOf\": [{\"type\": \"string\"}, {\"type\": \"null\"}], \"default\": null, \"description\": \"The customer's own words for the preferred time, for example 'after lunch, maybe'.\", \"title\": \"Preferred Time Text\"}, \"preferred_slot\": {\"anyOf\": [{\"type\": \"string\"}, {\"type\": \"null\"}], \"default\": null, \"description\": \"One of \\\"09:00-11:00\\\", \\\"11:00-13:00\\\", \\\"14:00-16:00\\\", \\\"16:00-18:00\\\" when the customer clearly names a time. Else null.\", \"title\": \"Preferred Slot\"}, \"preferred_time_unclear\": {\"default\": false, \"description\": \"True when the requested time is vague or uncertain, for example 'after lunch, maybe'.\", \"title\": \"Preferred Time Unclear\", \"type\": \"boolean\"}}, \"title\": \"ExtractedDetails\", \"type\": \"object\"}}, \"properties\": {\"intent\": {\"default\": \"other\", \"description\": \"One of \\\"confirm\\\", \\\"cancel\\\", \\\"reschedule\\\", \\\"do_not_call\\\", \\\"question\\\", \\\"other\\\".\", \"title\": \"Intent\", \"type\": \"string\"}, \"safety_risk\": {\"default\": false, \"description\": \"True for burning smell, smoke, sparks, gas leak, electric shock or fire.\", \"title\": \"Safety Risk\", \"type\": \"boolean\"}, \"urgency\": {\"default\": \"normal\", \"description\": \"\\\"urgent\\\" when safety_risk is true, else \\\"normal\\\".\", \"title\": \"Urgency\", \"type\": \"string\"}, \"language\": {\"default\": \"en\", \"description\": \"\\\"en\\\", \\\"hi\\\" (Devanagari) or \\\"hinglish\\\".\", \"title\": \"Language\", \"type\": \"string\"}, \"details\": {\"$ref\": \"#/$defs/ExtractedDetails\"}}}\n```\n",
+              "id": "lc_cb570a0c-6ef8-4e25-a042-fe844c7b4ba6",
+              "response_metadata": {},
+              "type": "human"
+            }
+          ]
+        }
+      },
+      "error": null,
+      "tags": [
+        "seq:step:1"
+      ],
+      "hosted_url": "https://smith.langchain.com/o/c31fe4db-239a-4e6e-9691-1a03b1b18f95/projects/p/2b65c3c6-9016-4780-9d40-403eb0564749/r/01a2c353-8a5b-7126-b6fa-45d79a971703?trace_id=01a2c353-8a56-74f1-a5cf-b48b3c4d27d2&start_time=2026-12-29T19:42:41.755155"
+    },
+    {
+      "id": "01a2c353-8a5c-76be-b578-bd2e7a06a0d9",
+      "trace_id": "01a2c353-8a56-74f1-a5cf-b48b3c4d27d2",
+      "parent_run_id": "01a2c353-8a5a-75a3-b295-7d9280b3a048",
+      "name": "ChatOpenAI",
+      "run_type": "llm",
+      "status": "success",
+      "start_time": "2026-12-29 19:42:41.756163+00:00",
+      "end_time": "2026-12-29 19:42:43.098601+00:00",
+      "inputs": {
+        "messages": [
+          [
+            {
+              "id": [
+                "langchain",
+                "schema",
+                "messages",
+                "HumanMessage"
+              ],
+              "kwargs": {
+                "content": "You are the language-understanding step of a phone agent for a home appliance repair service in India.\nThe customer is answering a call about tomorrow's repair visit. The customer may speak English, Hindi or Hinglish.\nRead the customer message and the context. Then return ONE JSON object that follows the schema.\n\nRules:\n- intent \"confirm\": the customer accepts the visit.\n- intent \"cancel\": the customer cancels, refuses the visit, or first agrees and then changes their mind, for example says they will not be home.\n- intent \"reschedule\": the customer asks for a different day, a different time, or says to come at another time.\n- intent \"do_not_call\": the customer asks not to be called again.\n- intent \"question\": the customer asks about price, cost, warranty, timings, service area, payment methods or other company information.\n- intent \"other\": anything else, including plain answers to the agent's detail questions.\n- safety_risk: true if the customer reports a burning smell, smoke, sparks, a gas leak, an electric shock or fire.\n- preferred_slot: use one of the four windows ONLY when the customer clearly names a time. The windows are \"09:00-11:00\", \"11:00-13:00\", \"14:00-16:00\", \"16:00-18:00\".\n  A named hour maps to the window that contains it: 9 am or 10 am gives \"09:00-11:00\"; 11 am or 12 noon gives \"11:00-13:00\"; 2 pm or 3 pm gives \"14:00-16:00\"; 4 pm or 5 pm gives \"16:00-18:00\".\n  In Hindi, \"11 baje\" or \"11 बजे\" or \"11 in the morning\" gives \"11:00-13:00\"; \"shaam 4 baje\" or \"4 बजे\" gives \"16:00-18:00\"; \"subah 9 baje\" gives \"09:00-11:00\".\n- preferred_time_unclear: true when the time is vague or uncertain, for example \"after lunch, maybe\" or \"sometime in the evening\". Do not set this when the customer clearly named an hour.\n- Extract only what the customer says in THIS message. Do not guess.\n- \"appliance_and_problem\": the appliance name and the problem the customer describes, for example \"Microwave oven not heating\".\n- \"address_landmark\": a landmark, house number or address detail the customer gives. Null if the customer gives none.\n- language: \"hi\" for Devanagari Hindi, \"hinglish\" for Hindi words in Latin letters, \"en\" for English.\n\nContext about the visit:\nCustomer: Vikram Desai. Tomorrow (2026-12-31) booked visit: 11:00 to 13:00 for Oven (Not heating) with technician Anita Sharma. Call progress: intent=confirm, stage=details.\n\nDetails already known:\n{\"appliance_and_problem\": \"Oven not heating\"}\n\nThe last question the agent asked:\nCan you tell me a landmark or address detail for the visit?\n\nCustomer message:\nHow much will the repair cost?\n\nThe output should be formatted as a JSON instance that conforms to the JSON schema below.\n\nAs an example, for the schema {\"properties\": {\"foo\": {\"title\": \"Foo\", \"description\": \"a list of strings\", \"type\": \"array\", \"items\": {\"type\": \"string\"}}}, \"required\": [\"foo\"]}\nthe object {\"foo\": [\"bar\", \"baz\"]} is a well-formatted instance of the schema. The object {\"properties\": {\"foo\": [\"bar\", \"baz\"]}} is not well-formatted.\n\nHere is the output schema:\n```\n{\"$defs\": {\"ExtractedDetails\": {\"properties\": {\"appliance_and_problem\": {\"anyOf\": [{\"type\": \"string\"}, {\"type\": \"null\"}], \"default\": null, \"description\": \"Appliance name and the problem, for example 'Microwave oven not heating'. Null if not given.\", \"title\": \"Appliance And Problem\"}, \"address_landmark\": {\"anyOf\": [{\"type\": \"string\"}, {\"type\": \"null\"}], \"default\": null, \"description\": \"Landmark, house number or address detail from the customer. Null if not given.\", \"title\": \"Address Landmark\"}, \"preferred_time_text\": {\"anyOf\": [{\"type\": \"string\"}, {\"type\": \"null\"}], \"default\": null, \"description\": \"The customer's own words for the preferred time, for example 'after lunch, maybe'.\", \"title\": \"Preferred Time Text\"}, \"preferred_slot\": {\"anyOf\": [{\"type\": \"string\"}, {\"type\": \"null\"}], \"default\": null, \"description\": \"One of \\\"09:00-11:00\\\", \\\"11:00-13:00\\\", \\\"14:00-16:00\\\", \\\"16:00-18:00\\\" when the customer clearly names a time. Else null.\", \"title\": \"Preferred Slot\"}, \"preferred_time_unclear\": {\"default\": false, \"description\": \"True when the requested time is vague or uncertain, for example 'after lunch, maybe'.\", \"title\": \"Preferred Time Unclear\", \"type\": \"boolean\"}}, \"title\": \"ExtractedDetails\", \"type\": \"object\"}}, \"properties\": {\"intent\": {\"default\": \"other\", \"description\": \"One of \\\"confirm\\\", \\\"cancel\\\", \\\"reschedule\\\", \\\"do_not_call\\\", \\\"question\\\", \\\"other\\\".\", \"title\": \"Intent\", \"type\": \"string\"}, \"safety_risk\": {\"default\": false, \"description\": \"True for burning smell, smoke, sparks, gas leak, electric shock or fire.\", \"title\": \"Safety Risk\", \"type\": \"boolean\"}, \"urgency\": {\"default\": \"normal\", \"description\": \"\\\"urgent\\\" when safety_risk is true, else \\\"normal\\\".\", \"title\": \"Urgency\", \"type\": \"string\"}, \"language\": {\"default\": \"en\", \"description\": \"\\\"en\\\", \\\"hi\\\" (Devanagari) or \\\"hinglish\\\".\", \"title\": \"Language\", \"type\": \"string\"}, \"details\": {\"$ref\": \"#/$defs/ExtractedDetails\"}}}\n```\n",
+                "id": "lc_cb570a0c-6ef8-4e25-a042-fe844c7b4ba6",
+                "type": "human"
+              },
+              "lc": 1,
+              "type": "constructor"
+            }
+          ]
+        ]
+      },
+      "outputs": {
+        "generations": [
+          [
+            {
+              "generation_info": {
+                "finish_reason": "stop",
+                "logprobs": null,
+                "normalized_finish_reason": "stop"
+              },
+              "message": {
+                "id": [
+                  "langchain",
+                  "schema",
+                  "messages",
+                  "AIMessage"
+                ],
+                "kwargs": {
+                  "additional_kwargs": {
+                    "parsed": null,
+                    "refusal": null
+                  },
+                  "content": "{\n  \"intent\": \"question\",\n  \"safety_risk\": false,\n  \"urgency\": \"normal\",\n  \"language\": \"en\",\n  \"details\": {\n    \"appliance_and_problem\": \"Oven not heating\",\n    \"address_landmark\": null,\n    \"preferred_time_text\": null,\n    \"preferred_slot\": null,\n    \"preferred_time_unclear\": false\n  }\n}",
+                  "id": "lc_run--01a2c353-8a5c-76be-b578-bd2e7a06a0d9-0",
+                  "invalid_tool_calls": [],
+                  "response_metadata": {
+                    "finish_reason": "stop",
+                    "id": "chatcmpl-172fcb41-8d23-48a0-b29e-389575c7a56d",
+                    "logprobs": null,
+                    "model_name": "nvidia/nemotron-3.5-lightning-30b-a3b",
+                    "model_provider": "openai",
+                    "normalized_finish_reason": "stop",
+                    "system_fingerprint": null,
+                    "token_usage": {
+                      "completion_tokens": 91,
+                      "completion_tokens_details": {
+                        "accepted_prediction_tokens": null,
+                        "audio_tokens": null,
+                        "reasoning_tokens": 0,
+                        "rejected_prediction_tokens": null,
+                        "text_tokens": null
+                      },
+                      "prompt_tokens": 1446,
+                      "prompt_tokens_details": {
+                        "audio_tokens": null,
+                        "cache_write_tokens": null,
+                        "cached_tokens": 0,
+                        "image_tokens": null,
+                        "text_tokens": null
+                      },
+                      "total_tokens": 1537
+                    }
+                  },
+                  "tool_calls": [],
+                  "type": "ai",
+                  "usage_metadata": {
+                    "input_token_details": {
+                      "cache_read": 0
+                    },
+                    "input_tokens": 1446,
+                    "output_token_details": {
+                      "reasoning": 0
+                    },
+                    "output_tokens": 91,
+                    "total_tokens": 1537
+                  }
+                },
+                "lc": 1,
+                "type": "constructor"
+              },
+              "text": "{\n  \"intent\": \"question\",\n  \"safety_risk\": false,\n  \"urgency\": \"normal\",\n  \"language\": \"en\",\n  \"details\": {\n    \"appliance_and_problem\": \"Oven not heating\",\n    \"address_landmark\": null,\n    \"preferred_time_text\": null,\n    \"preferred_slot\": null,\n    \"preferred_time_unclear\": false\n  }\n}",
+              "type": "ChatGeneration"
+            }
+          ]
+        ],
+        "llm_output": {
+          "id": "chatcmpl-172fcb41-8d23-48a0-b29e-389575c7a56d",
+          "model_name": "nvidia/nemotron-3.5-lightning-30b-a3b",
+          "model_provider": "openai",
+          "system_fingerprint": null,
+          "token_usage": {
+            "completion_tokens": 91,
+            "completion_tokens_details": {
+              "accepted_prediction_tokens": null,
+              "audio_tokens": null,
+              "reasoning_tokens": 0,
+              "rejected_prediction_tokens": null,
+              "text_tokens": null
+            },
+            "prompt_tokens": 1446,
+            "prompt_tokens_details": {
+              "audio_tokens": null,
+              "cache_write_tokens": null,
+              "cached_tokens": 0,
+              "image_tokens": null,
+              "text_tokens": null
+            },
+            "total_tokens": 1537
+          }
+        },
+        "run": null,
+        "type": "LLMResult"
+      },
+      "error": null,
+      "tags": [
+        "seq:step:2"
+      ],
+      "hosted_url": "https://smith.langchain.com/o/c31fe4db-239a-4e6e-9691-1a03b1b18f95/projects/p/2b65c3c6-9016-4780-9d40-403eb0564749/r/01a2c353-8a5c-76be-b578-bd2e7a06a0d9?trace_id=01a2c353-8a56-74f1-a5cf-b48b3c4d27d2&start_time=2026-12-29T19:42:41.756163"
+    },
+    {
+      "id": "01a2c353-8f9b-734c-b34e-d5ea1ad6e01d",
+      "trace_id": "01a2c353-8a56-74f1-a5cf-b48b3c4d27d2",
+      "parent_run_id": "01a2c353-8a5a-75a3-b295-7d9280b3a048",
+      "name": "PydanticOutputParser",
+      "run_type": "parser",
+      "status": "success",
+      "start_time": "2026-12-29 19:42:43.099276+00:00",
+      "end_time": "2026-12-29 19:42:43.099745+00:00",
+      "inputs": {
+        "input": {
+          "additional_kwargs": {
+            "parsed": null,
+            "refusal": null
+          },
+          "content": "{\n  \"intent\": \"question\",\n  \"safety_risk\": false,\n  \"urgency\": \"normal\",\n  \"language\": \"en\",\n  \"details\": {\n    \"appliance_and_problem\": \"Oven not heating\",\n    \"address_landmark\": null,\n    \"preferred_time_text\": null,\n    \"preferred_slot\": null,\n    \"preferred_time_unclear\": false\n  }\n}",
+          "id": "lc_run--01a2c353-8a5c-76be-b578-bd2e7a06a0d9-0",
+          "invalid_tool_calls": [],
+          "response_metadata": {
+            "finish_reason": "stop",
+            "id": "chatcmpl-172fcb41-8d23-48a0-b29e-389575c7a56d",
+            "logprobs": null,
+            "model_name": "nvidia/nemotron-3.5-lightning-30b-a3b",
+            "model_provider": "openai",
+            "normalized_finish_reason": "stop",
+            "system_fingerprint": null,
+            "token_usage": {
+              "completion_tokens": 91,
+              "completion_tokens_details": {
+                "accepted_prediction_tokens": null,
+                "audio_tokens": null,
+                "reasoning_tokens": 0,
+                "rejected_prediction_tokens": null,
+                "text_tokens": null
+              },
+              "prompt_tokens": 1446,
+              "prompt_tokens_details": {
+                "audio_tokens": null,
+                "cache_write_tokens": null,
+                "cached_tokens": 0,
+                "image_tokens": null,
+                "text_tokens": null
+              },
+              "total_tokens": 1537
+            }
+          },
+          "tool_calls": [],
+          "type": "ai",
+          "usage_metadata": {
+            "input_token_details": {
+              "cache_read": 0
+            },
+            "input_tokens": 1446,
+            "output_token_details": {
+              "reasoning": 0
+            },
+            "output_tokens": 91,
+            "total_tokens": 1537
+          }
+        }
+      },
+      "outputs": {
+        "output": {
+          "details": {
+            "appliance_and_problem": "Oven not heating",
+            "preferred_time_unclear": false
+          },
+          "intent": "question",
+          "language": "en",
+          "safety_risk": false,
+          "urgency": "normal"
+        }
+      },
+      "error": null,
+      "tags": [
+        "seq:step:3"
+      ],
+      "hosted_url": "https://smith.langchain.com/o/c31fe4db-239a-4e6e-9691-1a03b1b18f95/projects/p/2b65c3c6-9016-4780-9d40-403eb0564749/r/01a2c353-8f9b-734c-b34e-d5ea1ad6e01d?trace_id=01a2c353-8a56-74f1-a5cf-b48b3c4d27d2&start_time=2026-12-29T19:42:43.099276"
+    },
+    {
+      "id": "01a2c353-8fb6-77b3-acfa-c931e1d1f549",
+      "trace_id": "01a2c353-8a56-74f1-a5cf-b48b3c4d27d2",
+      "parent_run_id": "01a2c353-8a5a-75a3-b295-7d91961c52b8",
+      "name": "next_router",
+      "run_type": "chain",
+      "status": "success",
+      "start_time": "2026-12-29 19:42:43.126516+00:00",
+      "end_time": "2026-12-29 19:42:43.127030+00:00",
+      "inputs": {
+        "attempt_no": 1,
+        "call_id": "call-case7-visit7",
+        "call_outcome": null,
+        "call_outcome_from": null,
+        "customer_input": "How much will the repair cost?",
+        "decision": null,
+        "decision_action": null,
+        "details": {
+          "appliance_and_problem": "Oven not heating"
+        },
+        "handoff": null,
+        "intent": "confirm",
+        "language": "en",
+        "last_question": "ask_landmark",
+        "llm_used": true,
+        "menu_attempts": 0,
+        "menu_key": "1",
+        "next_step": "rag_agent",
+        "no_answer": false,
+        "outbox": [],
+        "outcome": null,
+        "pending_offer": null,
+        "question_text": "How much will the repair cost?",
+        "rag_answer": null,
+        "stage": "details",
+        "transcript": [
+          {
+            "lang": "en",
+            "speaker": "agent",
+            "text": "Namaste, this is Priya from QuickFix Home Appliances. I am calling about tomorrow's repair visit for your Oven, booked for 11:00 to 13:00. Press 1 to confirm tomorrow's visit, press 2 to cancel, or press 3 to reschedule."
+          },
+          {
+            "speaker": "customer",
+            "text": "1"
+          },
+          {
+            "lang": "en",
+            "speaker": "agent",
+            "text": "Please tell me which appliance needs repair and what the problem is."
+          },
+          {
+            "speaker": "customer",
+            "text": "The oven is not heating."
+          },
+          {
+            "lang": "en",
+            "speaker": "agent",
+            "text": "Can you tell me a landmark or address detail for the visit?"
+          },
+          {
+            "speaker": "customer",
+            "text": "How much will the repair cost?"
+          }
+        ],
+        "turn_no": 3,
+        "visit": {
+          "address": "9, Satellite Road, Ahmedabad",
+          "appliance": "Oven",
+          "customer_id": 7,
+          "customer_name": "Vikram Desai",
+          "decision_reason": null,
+          "do_not_call": false,
+          "original_slot_start": null,
+          "original_technician_id": null,
+          "phone": "+91-98100-10007",
+          "preferred_language": "en",
+          "problem": "Not heating",
+          "slot_end": "13:00",
+          "slot_start": "11:00",
+          "source": "booking",
+          "status": "pending_confirmation",
+          "technician_id": 2,
+          "technician_name": "Anita Sharma",
+          "technician_skills": [
+            "laundry",
+            "cooking"
+          ],
+          "updated_at": "2026-12-30T01:12:22.197115+05:30",
+          "visit_date": "2026-12-31",
+          "visit_id": 7
+        },
+        "visit_date": "2026-12-31",
+        "visit_id": 7,
+        "wrong_keys": []
+      },
+      "outputs": {
+        "output": "rag_agent"
+      },
+      "error": null,
+      "tags": [
+        "seq:step:3"
+      ],
+      "hosted_url": "https://smith.langchain.com/o/c31fe4db-239a-4e6e-9691-1a03b1b18f95/projects/p/2b65c3c6-9016-4780-9d40-403eb0564749/r/01a2c353-8fb6-77b3-acfa-c931e1d1f549?trace_id=01a2c353-8a56-74f1-a5cf-b48b3c4d27d2&start_time=2026-12-29T19:42:43.126516"
+    },
+    {
+      "id": "01a2c353-8fb7-7203-b3fe-15e28fe48ede",
+      "trace_id": "01a2c353-8a56-74f1-a5cf-b48b3c4d27d2",
+      "parent_run_id": "01a2c353-8a56-74f1-a5cf-b48b3c4d27d2",
+      "name": "rag_agent",
+      "run_type": "chain",
+      "status": "success",
+      "start_time": "2026-12-29 19:42:43.127982+00:00",
+      "end_time": "2026-12-29 19:42:43.854119+00:00",
+      "inputs": {
+        "attempt_no": 1,
+        "call_id": "call-case7-visit7",
+        "call_outcome": null,
+        "call_outcome_from": null,
+        "customer_input": "How much will the repair cost?",
+        "decision": null,
+        "decision_action": null,
+        "details": {
+          "appliance_and_problem": "Oven not heating"
+        },
+        "handoff": null,
+        "intent": "confirm",
+        "language": "en",
+        "last_question": "ask_landmark",
+        "llm_used": true,
+        "menu_attempts": 0,
+        "menu_key": "1",
+        "next_step": "rag_agent",
+        "no_answer": false,
+        "outbox": [],
+        "outcome": null,
+        "pending_offer": null,
+        "question_text": "How much will the repair cost?",
+        "rag_answer": null,
+        "stage": "details",
+        "transcript": [
+          {
+            "lang": "en",
+            "speaker": "agent",
+            "text": "Namaste, this is Priya from QuickFix Home Appliances. I am calling about tomorrow's repair visit for your Oven, booked for 11:00 to 13:00. Press 1 to confirm tomorrow's visit, press 2 to cancel, or press 3 to reschedule."
+          },
+          {
+            "speaker": "customer",
+            "text": "1"
+          },
+          {
+            "lang": "en",
+            "speaker": "agent",
+            "text": "Please tell me which appliance needs repair and what the problem is."
+          },
+          {
+            "speaker": "customer",
+            "text": "The oven is not heating."
+          },
+          {
+            "lang": "en",
+            "speaker": "agent",
+            "text": "Can you tell me a landmark or address detail for the visit?"
+          },
+          {
+            "speaker": "customer",
+            "text": "How much will the repair cost?"
+          }
+        ],
+        "turn_no": 3,
+        "visit": {
+          "address": "9, Satellite Road, Ahmedabad",
+          "appliance": "Oven",
+          "customer_id": 7,
+          "customer_name": "Vikram Desai",
+          "decision_reason": null,
+          "do_not_call": false,
+          "original_slot_start": null,
+          "original_technician_id": null,
+          "phone": "+91-98100-10007",
+          "preferred_language": "en",
+          "problem": "Not heating",
+          "slot_end": "13:00",
+          "slot_start": "11:00",
+          "source": "booking",
+          "status": "pending_confirmation",
+          "technician_id": 2,
+          "technician_name": "Anita Sharma",
+          "technician_skills": [
+            "laundry",
+            "cooking"
+          ],
+          "updated_at": "2026-12-30T01:12:22.197115+05:30",
+          "visit_date": "2026-12-31",
+          "visit_id": 7
+        },
+        "visit_date": "2026-12-31",
+        "visit_id": 7,
+        "wrong_keys": []
+      },
+      "outputs": {
+        "attempt_no": 1,
+        "call_id": "call-case7-visit7",
+        "call_outcome": null,
+        "call_outcome_from": null,
+        "customer_input": "How much will the repair cost?",
+        "decision": null,
+        "decision_action": null,
+        "details": {
+          "appliance_and_problem": "Oven not heating"
+        },
+        "handoff": {
+          "agent": "rag_agent",
+          "category": "price_question",
+          "customer_message": "I cannot confirm the final repair cost. A team member will call you with a quote.",
+          "prepend_answer": "The inspection visit costs 299 rupees. The exact repair price cannot be confirmed and requires a written quote from a human team member.",
+          "reason": "Customer asked: 'How much will the repair cost?' — pricing question: the agent can share the inspection fee and typical range but cannot confirm the final repair cost; human to call with a written quote. The visit stays confirmed.",
+          "visit_status": "confirmed"
+        },
+        "intent": "confirm",
+        "language": "en",
+        "last_question": null,
+        "llm_used": true,
+        "menu_attempts": 0,
+        "menu_key": "1",
+        "next_step": "human_handoff",
+        "no_answer": false,
+        "outbox": [],
+        "outcome": null,
+        "pending_offer": null,
+        "question_text": "How much will the repair cost?",
+        "rag_answer": "The inspection visit costs 299 rupees. The exact repair price cannot be confirmed and requires a written quote from a human team member.",
+        "stage": "details",
+        "transcript": [
+          {
+            "lang": "en",
+            "speaker": "agent",
+            "text": "Namaste, this is Priya from QuickFix Home Appliances. I am calling about tomorrow's repair visit for your Oven, booked for 11:00 to 13:00. Press 1 to confirm tomorrow's visit, press 2 to cancel, or press 3 to reschedule."
+          },
+          {
+            "speaker": "customer",
+            "text": "1"
+          },
+          {
+            "lang": "en",
+            "speaker": "agent",
+            "text": "Please tell me which appliance needs repair and what the problem is."
+          },
+          {
+            "speaker": "customer",
+            "text": "The oven is not heating."
+          },
+          {
+            "lang": "en",
+            "speaker": "agent",
+            "text": "Can you tell me a landmark or address detail for the visit?"
+          },
+          {
+            "speaker": "customer",
+            "text": "How much will the repair cost?"
+          }
+        ],
+        "turn_no": 3,
+        "visit": {
+          "address": "9, Satellite Road, Ahmedabad",
+          "appliance": "Oven",
+          "customer_id": 7,
+          "customer_name": "Vikram Desai",
+          "decision_reason": null,
+          "do_not_call": false,
+          "original_slot_start": null,
+          "original_technician_id": null,
+          "phone": "+91-98100-10007",
+          "preferred_language": "en",
+          "problem": "Not heating",
+          "slot_end": "13:00",
+          "slot_start": "11:00",
+          "source": "booking",
+          "status": "pending_confirmation",
+          "technician_id": 2,
+          "technician_name": "Anita Sharma",
+          "technician_skills": [
+            "laundry",
+            "cooking"
+          ],
+          "updated_at": "2026-12-30T01:12:22.197115+05:30",
+          "visit_date": "2026-12-31",
+          "visit_id": 7
+        },
+        "visit_date": "2026-12-31",
+        "visit_id": 7,
+        "wrong_keys": []
+      },
+      "error": null,
+      "tags": [
+        "graph:step:11"
+      ],
+      "hosted_url": "https://smith.langchain.com/o/c31fe4db-239a-4e6e-9691-1a03b1b18f95/projects/p/2b65c3c6-9016-4780-9d40-403eb0564749/r/01a2c353-8fb7-7203-b3fe-15e28fe48ede?trace_id=01a2c353-8a56-74f1-a5cf-b48b3c4d27d2&start_time=2026-12-29T19:42:43.127982"
+    },
+    {
+      "id": "01a2c353-8fc2-7175-a4a0-5aaca4036730",
+      "trace_id": "01a2c353-8a56-74f1-a5cf-b48b3c4d27d2",
+      "parent_run_id": "01a2c353-8fb7-7203-b3fe-15e28fe48ede",
+      "name": "LexicalRetriever",
+      "run_type": "retriever",
+      "status": "success",
+      "start_time": "2026-12-29 19:42:43.138844+00:00",
+      "end_time": "2026-12-29 19:42:43.139959+00:00",
+      "inputs": {
+        "query": "How much will the repair cost?"
+      },
+      "outputs": {
+        "documents": [
+          {
+            "metadata": {
+              "answer": "Yes. The inspection visit costs 299 rupees. We waive this fee if you approve the repair and the work is done on the same visit.",
+              "handoff": false,
+              "score": 1.0,
+              "source": "faq.md",
+              "title": "Do you charge a visit or inspection fee?"
+            },
+            "page_content": "Do you charge a visit or inspection fee?\nYes. The inspection visit costs 299 rupees. We waive this fee if you approve the repair and the work is done on the same visit.",
+            "type": "Document"
+          },
+          {
+            "metadata": {
+              "answer": "An inspection visit costs 299 rupees. We waive the 299 rupee fee if you approve the repair and the technician does the work on the same visit.",
+              "handoff": false,
+              "score": 1.0,
+              "source": "price_list.md",
+              "title": "Inspection visit fee"
+            },
+            "page_content": "Inspection visit fee\nAn inspection visit costs 299 rupees. We waive the 299 rupee fee if you approve the repair and the technician does the work on the same visit.",
+            "type": "Document"
+          },
+          {
+            "metadata": {
+              "answer": "The phone agent cannot confirm the final repair cost. The exact price depends on the inspection and on the parts that the technician finds. The phone agent may say the inspection fee and the typical range from this price list. If the customer asks what the repair will cost, the agent must say that it cannot give a final price and must pass the question to a human team member for a written quote.",
+              "handoff": true,
+              "score": 1.0,
+              "source": "price_list.md",
+              "title": "Final repair cost"
+            },
+            "page_content": "Final repair cost\nThe phone agent cannot confirm the final repair cost. The exact price depends on the inspection and on the parts that the technician finds. The phone agent may say the inspection fee and the typical range from this price list. If the customer asks what the repair will cost, the agent must say that it cannot give a final price and must pass the question to a human team member for a written quote.",
+            "type": "Document"
+          }
+        ]
+      },
+      "error": null,
+      "tags": [
+        "seq:step:1"
+      ],
+      "hosted_url": "https://smith.langchain.com/o/c31fe4db-239a-4e6e-9691-1a03b1b18f95/projects/p/2b65c3c6-9016-4780-9d40-403eb0564749/r/01a2c353-8fc2-7175-a4a0-5aaca4036730?trace_id=01a2c353-8a56-74f1-a5cf-b48b3c4d27d2&start_time=2026-12-29T19:42:43.138844"
+    },
+    {
+      "id": "01a2c353-8fc4-7323-8d7f-3242e86a11ed",
+      "trace_id": "01a2c353-8a56-74f1-a5cf-b48b3c4d27d2",
+      "parent_run_id": "01a2c353-8fb7-7203-b3fe-15e28fe48ede",
+      "name": "RunnableSequence",
+      "run_type": "chain",
+      "status": "success",
+      "start_time": "2026-12-29 19:42:43.140858+00:00",
+      "end_time": "2026-12-29 19:42:43.852509+00:00",
+      "inputs": {
+        "context": "[faq.md: Do you charge a visit or inspection fee?]\nDo you charge a visit or inspection fee?\nYes. The inspection visit costs 299 rupees. We waive this fee if you approve the repair and the work is done on the same visit.\n\n[price_list.md: Inspection visit fee]\nInspection visit fee\nAn inspection visit costs 299 rupees. We waive the 299 rupee fee if you approve the repair and the technician does the work on the same visit.\n\n[price_list.md: Final repair cost]\nFinal repair cost\nThe phone agent cannot confirm the final repair cost. The exact price depends on the inspection and on the parts that the technician finds. The phone agent may say the inspection fee and the typical range from this price list. If the customer asks what the repair will cost, the agent must say that it cannot give a final price and must pass the question to a human team member for a written quote.",
+        "question": "How much will the repair cost?"
+      },
+      "outputs": {
+        "output": "The inspection visit costs 299 rupees. The exact repair price cannot be confirmed and requires a written quote from a human team member."
+      },
+      "error": null,
+      "tags": [
+        "seq:step:1"
+      ],
+      "hosted_url": "https://smith.langchain.com/o/c31fe4db-239a-4e6e-9691-1a03b1b18f95/projects/p/2b65c3c6-9016-4780-9d40-403eb0564749/r/01a2c353-8fc4-7323-8d7f-3242e86a11ed?trace_id=01a2c353-8a56-74f1-a5cf-b48b3c4d27d2&start_time=2026-12-29T19:42:43.140858"
+    },
+    {
+      "id": "01a2c353-8fc5-702a-8df0-26c106752d4a",
+      "trace_id": "01a2c353-8a56-74f1-a5cf-b48b3c4d27d2",
+      "parent_run_id": "01a2c353-8fc4-7323-8d7f-3242e86a11ed",
+      "name": "ChatPromptTemplate",
+      "run_type": "prompt",
+      "status": "success",
+      "start_time": "2026-12-29 19:42:43.141473+00:00",
+      "end_time": "2026-12-29 19:42:43.141934+00:00",
+      "inputs": {
+        "context": "[faq.md: Do you charge a visit or inspection fee?]\nDo you charge a visit or inspection fee?\nYes. The inspection visit costs 299 rupees. We waive this fee if you approve the repair and the work is done on the same visit.\n\n[price_list.md: Inspection visit fee]\nInspection visit fee\nAn inspection visit costs 299 rupees. We waive the 299 rupee fee if you approve the repair and the technician does the work on the same visit.\n\n[price_list.md: Final repair cost]\nFinal repair cost\nThe phone agent cannot confirm the final repair cost. The exact price depends on the inspection and on the parts that the technician finds. The phone agent may say the inspection fee and the typical range from this price list. If the customer asks what the repair will cost, the agent must say that it cannot give a final price and must pass the question to a human team member for a written quote.",
+        "question": "How much will the repair cost?"
+      },
+      "outputs": {
+        "output": {
+          "messages": [
+            {
+              "additional_kwargs": {},
+              "content": "You are a friendly phone agent for QuickFix Home Appliances in India.\nAnswer the customer's question using ONLY the context below. Use the same language as the question.\nKeep the answer short: two sentences at most. Do not add facts that are not in the context.\nIf the context does not contain the answer, reply exactly: I do not have that information. I will ask a team member to call you back.\n\nContext:\n[faq.md: Do you charge a visit or inspection fee?]\nDo you charge a visit or inspection fee?\nYes. The inspection visit costs 299 rupees. We waive this fee if you approve the repair and the work is done on the same visit.\n\n[price_list.md: Inspection visit fee]\nInspection visit fee\nAn inspection visit costs 299 rupees. We waive the 299 rupee fee if you approve the repair and the technician does the work on the same visit.\n\n[price_list.md: Final repair cost]\nFinal repair cost\nThe phone agent cannot confirm the final repair cost. The exact price depends on the inspection and on the parts that the technician finds. The phone agent may say the inspection fee and the typical range from this price list. If the customer asks what the repair will cost, the agent must say that it cannot give a final price and must pass the question to a human team member for a written quote.\n\nCustomer question:\nHow much will the repair cost?\n\nAnswer:\n",
+              "id": "lc_602600f9-15c5-4136-a9a6-b3523e0c4c52",
+              "response_metadata": {},
+              "type": "human"
+            }
+          ]
+        }
+      },
+      "error": null,
+      "tags": [
+        "seq:step:1"
+      ],
+      "hosted_url": "https://smith.langchain.com/o/c31fe4db-239a-4e6e-9691-1a03b1b18f95/projects/p/2b65c3c6-9016-4780-9d40-403eb0564749/r/01a2c353-8fc5-702a-8df0-26c106752d4a?trace_id=01a2c353-8a56-74f1-a5cf-b48b3c4d27d2&start_time=2026-12-29T19:42:43.141473"
+    },
+    {
+      "id": "01a2c353-8fc6-72aa-980a-9e1c27df37d2",
+      "trace_id": "01a2c353-8a56-74f1-a5cf-b48b3c4d27d2",
+      "parent_run_id": "01a2c353-8fc4-7323-8d7f-3242e86a11ed",
+      "name": "ChatOpenAI",
+      "run_type": "llm",
+      "status": "success",
+      "start_time": "2026-12-29 19:42:43.142317+00:00",
+      "end_time": "2026-12-29 19:42:43.851172+00:00",
+      "inputs": {
+        "messages": [
+          [
+            {
+              "id": [
+                "langchain",
+                "schema",
+                "messages",
+                "HumanMessage"
+              ],
+              "kwargs": {
+                "content": "You are a friendly phone agent for QuickFix Home Appliances in India.\nAnswer the customer's question using ONLY the context below. Use the same language as the question.\nKeep the answer short: two sentences at most. Do not add facts that are not in the context.\nIf the context does not contain the answer, reply exactly: I do not have that information. I will ask a team member to call you back.\n\nContext:\n[faq.md: Do you charge a visit or inspection fee?]\nDo you charge a visit or inspection fee?\nYes. The inspection visit costs 299 rupees. We waive this fee if you approve the repair and the work is done on the same visit.\n\n[price_list.md: Inspection visit fee]\nInspection visit fee\nAn inspection visit costs 299 rupees. We waive the 299 rupee fee if you approve the repair and the technician does the work on the same visit.\n\n[price_list.md: Final repair cost]\nFinal repair cost\nThe phone agent cannot confirm the final repair cost. The exact price depends on the inspection and on the parts that the technician finds. The phone agent may say the inspection fee and the typical range from this price list. If the customer asks what the repair will cost, the agent must say that it cannot give a final price and must pass the question to a human team member for a written quote.\n\nCustomer question:\nHow much will the repair cost?\n\nAnswer:\n",
+                "id": "lc_602600f9-15c5-4136-a9a6-b3523e0c4c52",
+                "type": "human"
+              },
+              "lc": 1,
+              "type": "constructor"
+            }
+          ]
+        ]
+      },
+      "outputs": {
+        "generations": [
+          [
+            {
+              "generation_info": {
+                "finish_reason": "stop",
+                "logprobs": null,
+                "normalized_finish_reason": "stop"
+              },
+              "message": {
+                "id": [
+                  "langchain",
+                  "schema",
+                  "messages",
+                  "AIMessage"
+                ],
+                "kwargs": {
+                  "additional_kwargs": {
+                    "refusal": null
+                  },
+                  "content": "The inspection visit costs 299 rupees. The exact repair price cannot be confirmed and requires a written quote from a human team member.",
+                  "id": "lc_run--01a2c353-8fc6-72aa-980a-9e1c27df37d2-0",
+                  "invalid_tool_calls": [],
+                  "response_metadata": {
+                    "finish_reason": "stop",
+                    "id": "chatcmpl-76241002-c928-43ee-946b-5e7a6d9fc75e",
+                    "logprobs": null,
+                    "model_name": "nvidia/nemotron-3.5-lightning-30b-a3b",
+                    "model_provider": "openai",
+                    "normalized_finish_reason": "stop",
+                    "system_fingerprint": null,
+                    "token_usage": {
+                      "completion_tokens": 31,
+                      "completion_tokens_details": {
+                        "accepted_prediction_tokens": null,
+                        "audio_tokens": null,
+                        "reasoning_tokens": 0,
+                        "rejected_prediction_tokens": null,
+                        "text_tokens": null
+                      },
+                      "prompt_tokens": 320,
+                      "prompt_tokens_details": {
+                        "audio_tokens": null,
+                        "cache_write_tokens": null,
+                        "cached_tokens": 0,
+                        "image_tokens": null,
+                        "text_tokens": null
+                      },
+                      "total_tokens": 351
+                    }
+                  },
+                  "tool_calls": [],
+                  "type": "ai",
+                  "usage_metadata": {
+                    "input_token_details": {
+                      "cache_read": 0
+                    },
+                    "input_tokens": 320,
+                    "output_token_details": {
+                      "reasoning": 0
+                    },
+                    "output_tokens": 31,
+                    "total_tokens": 351
+                  }
+                },
+                "lc": 1,
+                "type": "constructor"
+              },
+              "text": "The inspection visit costs 299 rupees. The exact repair price cannot be confirmed and requires a written quote from a human team member.",
+              "type": "ChatGeneration"
+            }
+          ]
+        ],
+        "llm_output": {
+          "id": "chatcmpl-76241002-c928-43ee-946b-5e7a6d9fc75e",
+          "model_name": "nvidia/nemotron-3.5-lightning-30b-a3b",
+          "model_provider": "openai",
+          "system_fingerprint": null,
+          "token_usage": {
+            "completion_tokens": 31,
+            "completion_tokens_details": {
+              "accepted_prediction_tokens": null,
+              "audio_tokens": null,
+              "reasoning_tokens": 0,
+              "rejected_prediction_tokens": null,
+              "text_tokens": null
+            },
+            "prompt_tokens": 320,
+            "prompt_tokens_details": {
+              "audio_tokens": null,
+              "cache_write_tokens": null,
+              "cached_tokens": 0,
+              "image_tokens": null,
+              "text_tokens": null
+            },
+            "total_tokens": 351
+          }
+        },
+        "run": null,
+        "type": "LLMResult"
+      },
+      "error": null,
+      "tags": [
+        "seq:step:2"
+      ],
+      "hosted_url": "https://smith.langchain.com/o/c31fe4db-239a-4e6e-9691-1a03b1b18f95/projects/p/2b65c3c6-9016-4780-9d40-403eb0564749/r/01a2c353-8fc6-72aa-980a-9e1c27df37d2?trace_id=01a2c353-8a56-74f1-a5cf-b48b3c4d27d2&start_time=2026-12-29T19:42:43.142317"
+    },
+    {
+      "id": "01a2c353-928b-75d9-8e1f-d2e423ce779a",
+      "trace_id": "01a2c353-8a56-74f1-a5cf-b48b3c4d27d2",
+      "parent_run_id": "01a2c353-8fc4-7323-8d7f-3242e86a11ed",
+      "name": "StrOutputParser",
+      "run_type": "parser",
+      "status": "success",
+      "start_time": "2026-12-29 19:42:43.851897+00:00",
+      "end_time": "2026-12-29 19:42:43.852367+00:00",
+      "inputs": {
+        "input": {
+          "additional_kwargs": {
+            "refusal": null
+          },
+          "content": "The inspection visit costs 299 rupees. The exact repair price cannot be confirmed and requires a written quote from a human team member.",
+          "id": "lc_run--01a2c353-8fc6-72aa-980a-9e1c27df37d2-0",
+          "invalid_tool_calls": [],
+          "response_metadata": {
+            "finish_reason": "stop",
+            "id": "chatcmpl-76241002-c928-43ee-946b-5e7a6d9fc75e",
+            "logprobs": null,
+            "model_name": "nvidia/nemotron-3.5-lightning-30b-a3b",
+            "model_provider": "openai",
+            "normalized_finish_reason": "stop",
+            "system_fingerprint": null,
+            "token_usage": {
+              "completion_tokens": 31,
+              "completion_tokens_details": {
+                "accepted_prediction_tokens": null,
+                "audio_tokens": null,
+                "reasoning_tokens": 0,
+                "rejected_prediction_tokens": null,
+                "text_tokens": null
+              },
+              "prompt_tokens": 320,
+              "prompt_tokens_details": {
+                "audio_tokens": null,
+                "cache_write_tokens": null,
+                "cached_tokens": 0,
+                "image_tokens": null,
+                "text_tokens": null
+              },
+              "total_tokens": 351
+            }
+          },
+          "tool_calls": [],
+          "type": "ai",
+          "usage_metadata": {
+            "input_token_details": {
+              "cache_read": 0
+            },
+            "input_tokens": 320,
+            "output_token_details": {
+              "reasoning": 0
+            },
+            "output_tokens": 31,
+            "total_tokens": 351
+          }
+        }
+      },
+      "outputs": {
+        "output": "The inspection visit costs 299 rupees. The exact repair price cannot be confirmed and requires a written quote from a human team member."
+      },
+      "error": null,
+      "tags": [
+        "seq:step:3"
+      ],
+      "hosted_url": "https://smith.langchain.com/o/c31fe4db-239a-4e6e-9691-1a03b1b18f95/projects/p/2b65c3c6-9016-4780-9d40-403eb0564749/r/01a2c353-928b-75d9-8e1f-d2e423ce779a?trace_id=01a2c353-8a56-74f1-a5cf-b48b3c4d27d2&start_time=2026-12-29T19:42:43.851897"
+    },
+    {
+      "id": "01a2c353-928d-716d-9398-4b430cbf6c30",
+      "trace_id": "01a2c353-8a56-74f1-a5cf-b48b3c4d27d2",
+      "parent_run_id": "01a2c353-8fb7-7203-b3fe-15e28fe48ede",
+      "name": "next_router",
+      "run_type": "chain",
+      "status": "success",
+      "start_time": "2026-12-29 19:42:43.853654+00:00",
+      "end_time": "2026-12-29 19:42:43.853977+00:00",
+      "inputs": {
+        "attempt_no": 1,
+        "call_id": "call-case7-visit7",
+        "call_outcome": null,
+        "call_outcome_from": null,
+        "customer_input": "How much will the repair cost?",
+        "decision": null,
+        "decision_action": null,
+        "details": {
+          "appliance_and_problem": "Oven not heating"
+        },
+        "handoff": {
+          "agent": "rag_agent",
+          "category": "price_question",
+          "customer_message": "I cannot confirm the final repair cost. A team member will call you with a quote.",
+          "prepend_answer": "The inspection visit costs 299 rupees. The exact repair price cannot be confirmed and requires a written quote from a human team member.",
+          "reason": "Customer asked: 'How much will the repair cost?' — pricing question: the agent can share the inspection fee and typical range but cannot confirm the final repair cost; human to call with a written quote. The visit stays confirmed.",
+          "visit_status": "confirmed"
+        },
+        "intent": "confirm",
+        "language": "en",
+        "last_question": null,
+        "llm_used": true,
+        "menu_attempts": 0,
+        "menu_key": "1",
+        "next_step": "human_handoff",
+        "no_answer": false,
+        "outbox": [],
+        "outcome": null,
+        "pending_offer": null,
+        "question_text": "How much will the repair cost?",
+        "rag_answer": "The inspection visit costs 299 rupees. The exact repair price cannot be confirmed and requires a written quote from a human team member.",
+        "stage": "details",
+        "transcript": [
+          {
+            "lang": "en",
+            "speaker": "agent",
+            "text": "Namaste, this is Priya from QuickFix Home Appliances. I am calling about tomorrow's repair visit for your Oven, booked for 11:00 to 13:00. Press 1 to confirm tomorrow's visit, press 2 to cancel, or press 3 to reschedule."
+          },
+          {
+            "speaker": "customer",
+            "text": "1"
+          },
+          {
+            "lang": "en",
+            "speaker": "agent",
+            "text": "Please tell me which appliance needs repair and what the problem is."
+          },
+          {
+            "speaker": "customer",
+            "text": "The oven is not heating."
+          },
+          {
+            "lang": "en",
+            "speaker": "agent",
+            "text": "Can you tell me a landmark or address detail for the visit?"
+          },
+          {
+            "speaker": "customer",
+            "text": "How much will the repair cost?"
+          }
+        ],
+        "turn_no": 3,
+        "visit": {
+          "address": "9, Satellite Road, Ahmedabad",
+          "appliance": "Oven",
+          "customer_id": 7,
+          "customer_name": "Vikram Desai",
+          "decision_reason": null,
+          "do_not_call": false,
+          "original_slot_start": null,
+          "original_technician_id": null,
+          "phone": "+91-98100-10007",
+          "preferred_language": "en",
+          "problem": "Not heating",
+          "slot_end": "13:00",
+          "slot_start": "11:00",
+          "source": "booking",
+          "status": "pending_confirmation",
+          "technician_id": 2,
+          "technician_name": "Anita Sharma",
+          "technician_skills": [
+            "laundry",
+            "cooking"
+          ],
+          "updated_at": "2026-12-30T01:12:22.197115+05:30",
+          "visit_date": "2026-12-31",
+          "visit_id": 7
+        },
+        "visit_date": "2026-12-31",
+        "visit_id": 7,
+        "wrong_keys": []
+      },
+      "outputs": {
+        "output": "human_handoff"
+      },
+      "error": null,
+      "tags": [
+        "seq:step:3"
+      ],
+      "hosted_url": "https://smith.langchain.com/o/c31fe4db-239a-4e6e-9691-1a03b1b18f95/projects/p/2b65c3c6-9016-4780-9d40-403eb0564749/r/01a2c353-928d-716d-9398-4b430cbf6c30?trace_id=01a2c353-8a56-74f1-a5cf-b48b3c4d27d2&start_time=2026-12-29T19:42:43.853654"
+    },
+    {
+      "id": "01a2c353-928e-754e-9947-78fdb3d635be",
+      "trace_id": "01a2c353-8a56-74f1-a5cf-b48b3c4d27d2",
+      "parent_run_id": "01a2c353-8a56-74f1-a5cf-b48b3c4d27d2",
+      "name": "human_handoff",
+      "run_type": "chain",
+      "status": "success",
+      "start_time": "2026-12-29 19:42:43.854961+00:00",
+      "end_time": "2026-12-29 19:42:43.904179+00:00",
+      "inputs": {
+        "attempt_no": 1,
+        "call_id": "call-case7-visit7",
+        "call_outcome": null,
+        "call_outcome_from": null,
+        "customer_input": "How much will the repair cost?",
+        "decision": null,
+        "decision_action": null,
+        "details": {
+          "appliance_and_problem": "Oven not heating"
+        },
+        "handoff": {
+          "agent": "rag_agent",
+          "category": "price_question",
+          "customer_message": "I cannot confirm the final repair cost. A team member will call you with a quote.",
+          "prepend_answer": "The inspection visit costs 299 rupees. The exact repair price cannot be confirmed and requires a written quote from a human team member.",
+          "reason": "Customer asked: 'How much will the repair cost?' — pricing question: the agent can share the inspection fee and typical range but cannot confirm the final repair cost; human to call with a written quote. The visit stays confirmed.",
+          "visit_status": "confirmed"
+        },
+        "intent": "confirm",
+        "language": "en",
+        "last_question": null,
+        "llm_used": true,
+        "menu_attempts": 0,
+        "menu_key": "1",
+        "next_step": "human_handoff",
+        "no_answer": false,
+        "outbox": [],
+        "outcome": null,
+        "pending_offer": null,
+        "question_text": "How much will the repair cost?",
+        "rag_answer": "The inspection visit costs 299 rupees. The exact repair price cannot be confirmed and requires a written quote from a human team member.",
+        "stage": "details",
+        "transcript": [
+          {
+            "lang": "en",
+            "speaker": "agent",
+            "text": "Namaste, this is Priya from QuickFix Home Appliances. I am calling about tomorrow's repair visit for your Oven, booked for 11:00 to 13:00. Press 1 to confirm tomorrow's visit, press 2 to cancel, or press 3 to reschedule."
+          },
+          {
+            "speaker": "customer",
+            "text": "1"
+          },
+          {
+            "lang": "en",
+            "speaker": "agent",
+            "text": "Please tell me which appliance needs repair and what the problem is."
+          },
+          {
+            "speaker": "customer",
+            "text": "The oven is not heating."
+          },
+          {
+            "lang": "en",
+            "speaker": "agent",
+            "text": "Can you tell me a landmark or address detail for the visit?"
+          },
+          {
+            "speaker": "customer",
+            "text": "How much will the repair cost?"
+          }
+        ],
+        "turn_no": 3,
+        "visit": {
+          "address": "9, Satellite Road, Ahmedabad",
+          "appliance": "Oven",
+          "customer_id": 7,
+          "customer_name": "Vikram Desai",
+          "decision_reason": null,
+          "do_not_call": false,
+          "original_slot_start": null,
+          "original_technician_id": null,
+          "phone": "+91-98100-10007",
+          "preferred_language": "en",
+          "problem": "Not heating",
+          "slot_end": "13:00",
+          "slot_start": "11:00",
+          "source": "booking",
+          "status": "pending_confirmation",
+          "technician_id": 2,
+          "technician_name": "Anita Sharma",
+          "technician_skills": [
+            "laundry",
+            "cooking"
+          ],
+          "updated_at": "2026-12-30T01:12:22.197115+05:30",
+          "visit_date": "2026-12-31",
+          "visit_id": 7
+        },
+        "visit_date": "2026-12-31",
+        "visit_id": 7,
+        "wrong_keys": []
+      },
+      "outputs": {
+        "attempt_no": 1,
+        "call_id": "call-case7-visit7",
+        "call_outcome": null,
+        "call_outcome_from": null,
+        "customer_input": "How much will the repair cost?",
+        "decision": null,
+        "decision_action": null,
+        "details": {
+          "appliance_and_problem": "Oven not heating"
+        },
+        "handoff": {
+          "agent": "rag_agent",
+          "category": "price_question",
+          "customer_message": "I cannot confirm the final repair cost. A team member will call you with a quote.",
+          "prepend_answer": "The inspection visit costs 299 rupees. The exact repair price cannot be confirmed and requires a written quote from a human team member.",
+          "reason": "Customer asked: 'How much will the repair cost?' — pricing question: the agent can share the inspection fee and typical range but cannot confirm the final repair cost; human to call with a written quote. The visit stays confirmed.",
+          "visit_status": "confirmed"
+        },
+        "intent": "confirm",
+        "language": "en",
+        "last_question": null,
+        "llm_used": true,
+        "menu_attempts": 0,
+        "menu_key": "1",
+        "next_step": "end",
+        "no_answer": false,
+        "outbox": [
+          {
+            "lang": "en",
+            "speaker": "agent",
+            "text": "The inspection visit costs 299 rupees. The exact repair price cannot be confirmed and requires a written quote from a human team member."
+          },
+          {
+            "lang": "en",
+            "speaker": "agent",
+            "text": "I cannot confirm the final repair cost. A team member will call you with a quote."
+          }
+        ],
+        "outcome": "confirmed",
+        "pending_offer": null,
+        "question_text": "How much will the repair cost?",
+        "rag_answer": "The inspection visit costs 299 rupees. The exact repair price cannot be confirmed and requires a written quote from a human team member.",
+        "stage": "closed",
+        "transcript": [
+          {
+            "lang": "en",
+            "speaker": "agent",
+            "text": "Namaste, this is Priya from QuickFix Home Appliances. I am calling about tomorrow's repair visit for your Oven, booked for 11:00 to 13:00. Press 1 to confirm tomorrow's visit, press 2 to cancel, or press 3 to reschedule."
+          },
+          {
+            "speaker": "customer",
+            "text": "1"
+          },
+          {
+            "lang": "en",
+            "speaker": "agent",
+            "text": "Please tell me which appliance needs repair and what the problem is."
+          },
+          {
+            "speaker": "customer",
+            "text": "The oven is not heating."
+          },
+          {
+            "lang": "en",
+            "speaker": "agent",
+            "text": "Can you tell me a landmark or address detail for the visit?"
+          },
+          {
+            "speaker": "customer",
+            "text": "How much will the repair cost?"
+          },
+          {
+            "lang": "en",
+            "speaker": "agent",
+            "text": "The inspection visit costs 299 rupees. The exact repair price cannot be confirmed and requires a written quote from a human team member."
+          },
+          {
+            "lang": "en",
+            "speaker": "agent",
+            "text": "I cannot confirm the final repair cost. A team member will call you with a quote."
+          }
+        ],
+        "turn_no": 3,
+        "visit": {
+          "address": "9, Satellite Road, Ahmedabad",
+          "appliance": "Oven",
+          "customer_id": 7,
+          "customer_name": "Vikram Desai",
+          "decision_reason": null,
+          "do_not_call": false,
+          "original_slot_start": null,
+          "original_technician_id": null,
+          "phone": "+91-98100-10007",
+          "preferred_language": "en",
+          "problem": "Not heating",
+          "slot_end": "13:00",
+          "slot_start": "11:00",
+          "source": "booking",
+          "status": "pending_confirmation",
+          "technician_id": 2,
+          "technician_name": "Anita Sharma",
+          "technician_skills": [
+            "laundry",
+            "cooking"
+          ],
+          "updated_at": "2026-12-30T01:12:22.197115+05:30",
+          "visit_date": "2026-12-31",
+          "visit_id": 7
+        },
+        "visit_date": "2026-12-31",
+        "visit_id": 7,
+        "wrong_keys": []
+      },
+      "error": null,
+      "tags": [
+        "graph:step:12"
+      ],
+      "hosted_url": "https://smith.langchain.com/o/c31fe4db-239a-4e6e-9691-1a03b1b18f95/projects/p/2b65c3c6-9016-4780-9d40-403eb0564749/r/01a2c353-928e-754e-9947-78fdb3d635be?trace_id=01a2c353-8a56-74f1-a5cf-b48b3c4d27d2&start_time=2026-12-29T19:42:43.854961"
+    },
+    {
+      "id": "01a2c353-92bf-75f3-b879-ed59d1f35d2c",
+      "trace_id": "01a2c353-8a56-74f1-a5cf-b48b3c4d27d2",
+      "parent_run_id": "01a2c353-928e-754e-9947-78fdb3d635be",
+      "name": "next_router",
+      "run_type": "chain",
+      "status": "success",
+      "start_time": "2026-12-29 19:42:43.903520+00:00",
+      "end_time": "2026-12-29 19:42:43.903960+00:00",
+      "inputs": {
+        "attempt_no": 1,
+        "call_id": "call-case7-visit7",
+        "call_outcome": null,
+        "call_outcome_from": null,
+        "customer_input": "How much will the repair cost?",
+        "decision": null,
+        "decision_action": null,
+        "details": {
+          "appliance_and_problem": "Oven not heating"
+        },
+        "handoff": {
+          "agent": "rag_agent",
+          "category": "price_question",
+          "customer_message": "I cannot confirm the final repair cost. A team member will call you with a quote.",
+          "prepend_answer": "The inspection visit costs 299 rupees. The exact repair price cannot be confirmed and requires a written quote from a human team member.",
+          "reason": "Customer asked: 'How much will the repair cost?' — pricing question: the agent can share the inspection fee and typical range but cannot confirm the final repair cost; human to call with a written quote. The visit stays confirmed.",
+          "visit_status": "confirmed"
+        },
+        "intent": "confirm",
+        "language": "en",
+        "last_question": null,
+        "llm_used": true,
+        "menu_attempts": 0,
+        "menu_key": "1",
+        "next_step": "end",
+        "no_answer": false,
+        "outbox": [
+          {
+            "lang": "en",
+            "speaker": "agent",
+            "text": "The inspection visit costs 299 rupees. The exact repair price cannot be confirmed and requires a written quote from a human team member."
+          },
+          {
+            "lang": "en",
+            "speaker": "agent",
+            "text": "I cannot confirm the final repair cost. A team member will call you with a quote."
+          }
+        ],
+        "outcome": "confirmed",
+        "pending_offer": null,
+        "question_text": "How much will the repair cost?",
+        "rag_answer": "The inspection visit costs 299 rupees. The exact repair price cannot be confirmed and requires a written quote from a human team member.",
+        "stage": "closed",
+        "transcript": [
+          {
+            "lang": "en",
+            "speaker": "agent",
+            "text": "Namaste, this is Priya from QuickFix Home Appliances. I am calling about tomorrow's repair visit for your Oven, booked for 11:00 to 13:00. Press 1 to confirm tomorrow's visit, press 2 to cancel, or press 3 to reschedule."
+          },
+          {
+            "speaker": "customer",
+            "text": "1"
+          },
+          {
+            "lang": "en",
+            "speaker": "agent",
+            "text": "Please tell me which appliance needs repair and what the problem is."
+          },
+          {
+            "speaker": "customer",
+            "text": "The oven is not heating."
+          },
+          {
+            "lang": "en",
+            "speaker": "agent",
+            "text": "Can you tell me a landmark or address detail for the visit?"
+          },
+          {
+            "speaker": "customer",
+            "text": "How much will the repair cost?"
+          },
+          {
+            "lang": "en",
+            "speaker": "agent",
+            "text": "The inspection visit costs 299 rupees. The exact repair price cannot be confirmed and requires a written quote from a human team member."
+          },
+          {
+            "lang": "en",
+            "speaker": "agent",
+            "text": "I cannot confirm the final repair cost. A team member will call you with a quote."
+          }
+        ],
+        "turn_no": 3,
+        "visit": {
+          "address": "9, Satellite Road, Ahmedabad",
+          "appliance": "Oven",
+          "customer_id": 7,
+          "customer_name": "Vikram Desai",
+          "decision_reason": null,
+          "do_not_call": false,
+          "original_slot_start": null,
+          "original_technician_id": null,
+          "phone": "+91-98100-10007",
+          "preferred_language": "en",
+          "problem": "Not heating",
+          "slot_end": "13:00",
+          "slot_start": "11:00",
+          "source": "booking",
+          "status": "pending_confirmation",
+          "technician_id": 2,
+          "technician_name": "Anita Sharma",
+          "technician_skills": [
+            "laundry",
+            "cooking"
+          ],
+          "updated_at": "2026-12-30T01:12:22.197115+05:30",
+          "visit_date": "2026-12-31",
+          "visit_id": 7
+        },
+        "visit_date": "2026-12-31",
+        "visit_id": 7,
+        "wrong_keys": []
+      },
+      "outputs": {
+        "output": "end"
+      },
+      "error": null,
+      "tags": [
+        "seq:step:3"
+      ],
+      "hosted_url": "https://smith.langchain.com/o/c31fe4db-239a-4e6e-9691-1a03b1b18f95/projects/p/2b65c3c6-9016-4780-9d40-403eb0564749/r/01a2c353-92bf-75f3-b879-ed59d1f35d2c?trace_id=01a2c353-8a56-74f1-a5cf-b48b3c4d27d2&start_time=2026-12-29T19:42:43.903520"
+    }
+  ]
+}
