@@ -1,0 +1,158 @@
+{
+  "visit_date": "2026-12-31",
+  "schedule_rows_from_waiting_list": [
+    {
+      "technician": "Anita Sharma",
+      "slot_start": "14:00",
+      "slot_end": "16:00",
+      "customer": "Ramesh Pillai",
+      "phone": "+91-98100-20003",
+      "appliance": "Washing machine",
+      "status": "filled_from_waiting_list",
+      "source": "waiting_list",
+      "reason": "Waiting-list customer (priority 3) got the free 14:00-16:00 slot with Anita Sharma (laundry)."
+    },
+    {
+      "technician": "Imran Qureshi",
+      "slot_start": "09:00",
+      "slot_end": "11:00",
+      "customer": "Deepak Joshi",
+      "phone": "+91-98100-20001",
+      "appliance": "Water heater",
+      "status": "filled_from_waiting_list",
+      "source": "waiting_list",
+      "reason": "Waiting-list customer (priority 1) got the free 09:00-11:00 slot with Imran Qureshi (heating)."
+    },
+    {
+      "technician": "Imran Qureshi",
+      "slot_start": "16:00",
+      "slot_end": "18:00",
+      "customer": "Aarti Singh",
+      "phone": "+91-98100-20004",
+      "appliance": "Microwave oven",
+      "status": "filled_from_waiting_list",
+      "source": "waiting_list",
+      "reason": "Waiting-list customer (priority 4) got the free 16:00-18:00 slot with Imran Qureshi (cooking)."
+    }
+  ],
+  "waiting_list_after_calls_and_schedule": [
+    {
+      "waiting_id": 1,
+      "customer_id": 11,
+      "appliance": "Water heater",
+      "problem": "Not heating, no hot water",
+      "preferred_start": "09:00",
+      "preferred_end": "11:00",
+      "flexible": false,
+      "priority": 1,
+      "status": "booked",
+      "created_at": "2026-12-30T00:28:48.643188+05:30",
+      "customer_name": "Deepak Joshi",
+      "phone": "+91-98100-20001"
+    },
+    {
+      "waiting_id": 2,
+      "customer_id": 12,
+      "appliance": "Washing machine",
+      "problem": "Showing error code E3",
+      "preferred_start": "11:00",
+      "preferred_end": "13:00",
+      "flexible": false,
+      "priority": 2,
+      "status": "waiting",
+      "created_at": "2026-12-30T00:28:48.643188+05:30",
+      "customer_name": "Neha Kapoor",
+      "phone": "+91-98100-20002"
+    },
+    {
+      "waiting_id": 3,
+      "customer_id": 13,
+      "appliance": "Washing machine",
+      "problem": "Water leaking",
+      "preferred_start": "14:00",
+      "preferred_end": "16:00",
+      "flexible": true,
+      "priority": 3,
+      "status": "booked",
+      "created_at": "2026-12-30T00:28:48.643188+05:30",
+      "customer_name": "Ramesh Pillai",
+      "phone": "+91-98100-20003"
+    },
+    {
+      "waiting_id": 4,
+      "customer_id": 14,
+      "appliance": "Microwave oven",
+      "problem": "Not heating",
+      "preferred_start": "16:00",
+      "preferred_end": "18:00",
+      "flexible": true,
+      "priority": 4,
+      "status": "booked",
+      "created_at": "2026-12-30T00:28:48.643188+05:30",
+      "customer_name": "Aarti Singh",
+      "phone": "+91-98100-20004"
+    },
+    {
+      "waiting_id": 5,
+      "customer_id": 5,
+      "appliance": "Microwave oven",
+      "problem": "Microwave oven not heating",
+      "preferred_start": "11:00",
+      "preferred_end": "13:00",
+      "flexible": false,
+      "priority": 5,
+      "status": "waiting",
+      "created_at": "2026-12-30T00:29:02.527855+05:30",
+      "customer_name": "Farida Khan",
+      "phone": "+91-98100-10005"
+    }
+  ],
+  "filled": [
+    {
+      "waiting_id": 1,
+      "customer_id": 11,
+      "customer_name": "Deepak Joshi",
+      "appliance": "Water heater",
+      "slot": "09:00-11:00",
+      "technician": "Imran Qureshi",
+      "new_visit_id": 11,
+      "reason": "Waiting-list customer (priority 1) got the free 09:00-11:00 slot with Imran Qureshi (heating)."
+    },
+    {
+      "waiting_id": 3,
+      "customer_id": 13,
+      "customer_name": "Ramesh Pillai",
+      "appliance": "Washing machine",
+      "slot": "14:00-16:00",
+      "technician": "Anita Sharma",
+      "new_visit_id": 12,
+      "reason": "Waiting-list customer (priority 3) got the free 14:00-16:00 slot with Anita Sharma (laundry)."
+    },
+    {
+      "waiting_id": 4,
+      "customer_id": 14,
+      "customer_name": "Aarti Singh",
+      "appliance": "Microwave oven",
+      "slot": "16:00-18:00",
+      "technician": "Imran Qureshi",
+      "new_visit_id": 13,
+      "reason": "Waiting-list customer (priority 4) got the free 16:00-18:00 slot with Imran Qureshi (cooking)."
+    }
+  ],
+  "kept_waiting": [
+    {
+      "waiting_id": 2,
+      "customer_id": 12,
+      "customer_name": "Neha Kapoor",
+      "appliance": "Washing machine",
+      "reason": "Preferred slot 11:00-13:00 has no free laundry technician for 'Washing machine'; customer stays on the waiting list."
+    },
+    {
+      "waiting_id": 5,
+      "customer_id": 5,
+      "customer_name": "Farida Khan",
+      "appliance": "Microwave oven",
+      "reason": "Preferred slot 11:00-13:00 has no free cooking technician for 'Microwave oven'; customer stays on the waiting list."
+    }
+  ]
+}

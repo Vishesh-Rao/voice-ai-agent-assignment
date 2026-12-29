@@ -1,0 +1,33 @@
+TOMORROW'S SCHEDULE BY TECHNICIAN (2026-12-31)
+================================================================
+
+
+Technician: Anita Sharma
+  09:00-11:00 | Rajesh Iyer (+91-98100-10002) | Washing machine | no_answer_retry | source=booking
+      reason: No answer after 3 rings. Retry call planned at 18:00; the slot stays held for now.
+  11:00-13:00 | Vikram Desai (+91-98100-10007) | Oven | confirmed | source=booking
+      reason: Customer asked: 'How much will the repair cost?' — pricing question: the agent can share the inspection fee and typical range but cannot confirm the final repair cost; human to call with a written quote. The visit stays confirmed.
+  14:00-16:00 | Ramesh Pillai (+91-98100-20003) | Washing machine | filled_from_waiting_list | source=waiting_list
+      reason: Waiting-list customer (priority 3) got the free 14:00-16:00 slot with Anita Sharma (laundry).
+  16:00-18:00 | Farida Khan (+91-98100-10005) | Microwave oven | pending_human | source=booking
+      reason: Requested slot 11 AM to 1 PM is full for cooking. Alternatives (9 to 11 AM, 2 to 4 PM, 4 to 6 PM) were offered and declined. Customer added to waiting list entry #5. Current visit at 4 to 6 PM stays held; human to call about the waiting list.
+
+Technician: Imran Qureshi
+  09:00-11:00 | Deepak Joshi (+91-98100-20001) | Water heater | filled_from_waiting_list | source=waiting_list
+      reason: Waiting-list customer (priority 1) got the free 09:00-11:00 slot with Imran Qureshi (heating).
+  11:00-13:00 | Sanjay Gupta (+91-98100-10006) | Dishwasher | urgent_human | source=booking
+      reason: URGENT SAFETY: customer reported a safety risk on visit 6: 'There is a burning smell coming from the dishwasher.'. Visit escalated; human team to call back within 15 minutes.
+  14:00-16:00 | Mohan Das (+91-98100-10010) | Gas stove | confirmed | source=booking
+      reason: Customer confirmed tomorrow's visit on the call.
+  16:00-18:00 | Aarti Singh (+91-98100-20004) | Microwave oven | filled_from_waiting_list | source=waiting_list
+      reason: Waiting-list customer (priority 4) got the free 16:00-18:00 slot with Imran Qureshi (cooking).
+
+Technician: Ravi Kumar
+  09:00-11:00 | Sunita Verma (+91-98100-10001) | Refrigerator | pending_human | source=booking
+      reason: Customer pressed invalid menu key(s) 7, 7 2 times and could not choose an option. Human to call the customer back.
+  11:00-13:00 | Arjun Nair (+91-98100-10004) | Air conditioner | pending_human | source=booking
+      reason: Customer asked to change the time of visit 4 but the time is unclear: 'after lunch, maybe'. Problem and landmark were noted. Human to call and agree an exact slot.
+  14:00-16:00 | Kavita Rao (+91-98100-10009) | Air conditioner | confirmed | source=booking
+      reason: Customer confirmed tomorrow's visit on the call.
+  16:00-18:00 | Priya Menon (+91-98100-10008) | Refrigerator | do_not_call_hold | source=booking
+      reason: Customer said 'Do not call me again.'. Number added to the do-not-call list; no more calls from the phone agent. Human to contact by SMS about tomorrow's visit.

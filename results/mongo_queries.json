@@ -1,0 +1,137 @@
+{
+  "database": "repair_service",
+  "query_find_human_handoff_cases": {
+    "collection": "agent_decision_logs",
+    "filter": {
+      "human_handoff": true
+    },
+    "count": 6,
+    "results": [
+      {
+        "visit_id": 8,
+        "agent": "detail_agent",
+        "action": "handoff_do_not_call",
+        "reason": "Customer said 'Do not call me again.'. Number added to the do-not-call list; no more calls from the phone agent. Human to contact by SMS about tomorrow's visit.",
+        "handoff_category": "do_not_call",
+        "created_at": "2026-12-29T18:59:13.864426+00:00"
+      },
+      {
+        "visit_id": 7,
+        "agent": "rag_agent",
+        "action": "handoff_price_question",
+        "reason": "Customer asked: 'How much will the repair cost?' — pricing question: the agent can share the inspection fee and typical range but cannot confirm the final repair cost; human to call with a written quote. The visit stays confirmed.",
+        "handoff_category": "price_question",
+        "created_at": "2026-12-29T18:59:10.848116+00:00"
+      },
+      {
+        "visit_id": 6,
+        "agent": "detail_agent",
+        "action": "handoff_urgent_safety",
+        "reason": "URGENT SAFETY: customer reported a safety risk on visit 6: 'There is a burning smell coming from the dishwasher.'. Visit escalated; human team to call back within 15 minutes.",
+        "handoff_category": "urgent_safety",
+        "created_at": "2026-12-29T18:59:06.460210+00:00"
+      },
+      {
+        "visit_id": 5,
+        "agent": "decision_agent",
+        "action": "handoff_full_slot",
+        "reason": "Requested slot 11 AM to 1 PM is full for cooking. Alternatives (9 to 11 AM, 2 to 4 PM, 4 to 6 PM) were offered and declined. Customer added to waiting list entry #5. Current visit at 4 to 6 PM stays held; human to call about the waiting list.",
+        "handoff_category": "full_slot",
+        "created_at": "2026-12-29T18:59:02.596413+00:00"
+      },
+      {
+        "visit_id": 4,
+        "agent": "detail_agent",
+        "action": "handoff_unclear_details",
+        "reason": "Customer asked to change the time of visit 4 but the time is unclear: 'after lunch, maybe'. Problem and landmark were noted. Human to call and agree an exact slot.",
+        "handoff_category": "unclear_details",
+        "created_at": "2026-12-29T18:58:55.926513+00:00"
+      },
+      {
+        "visit_id": 1,
+        "agent": "calling_agent",
+        "action": "handoff_wrong_key",
+        "reason": "Customer pressed invalid menu key(s) 7, 7 2 times and could not choose an option. Human to call the customer back.",
+        "handoff_category": "wrong_key",
+        "created_at": "2026-12-29T18:58:48.838869+00:00"
+      }
+    ]
+  },
+  "one_saved_transcript_document": {
+    "call_id": "call-case7-visit7",
+    "visit_id": 7,
+    "visit_date": "2026-12-31",
+    "customer_id": 7,
+    "customer_name": "Vikram Desai",
+    "language": "en",
+    "call_outcome": "confirmed",
+    "handoff_category": "price_question",
+    "llm_used": true,
+    "turns": 3,
+    "transcript": [
+      {
+        "speaker": "agent",
+        "text": "Namaste, this is Priya from QuickFix Home Appliances. I am calling about tomorrow's repair visit for your Oven, booked for 11:00 to 13:00. Press 1 to confirm tomorrow's visit, press 2 to cancel, or press 3 to reschedule.",
+        "lang": "en"
+      },
+      {
+        "speaker": "customer",
+        "text": "1"
+      },
+      {
+        "speaker": "agent",
+        "text": "Please tell me which appliance needs repair and what the problem is.",
+        "lang": "en"
+      },
+      {
+        "speaker": "customer",
+        "text": "The oven is not heating."
+      },
+      {
+        "speaker": "agent",
+        "text": "Can you tell me a landmark or address detail for the visit?",
+        "lang": "en"
+      },
+      {
+        "speaker": "customer",
+        "text": "How much will the repair cost?"
+      },
+      {
+        "speaker": "agent",
+        "text": "The inspection visit costs 299 rupees. The exact repair price depends on the inspection and parts needed, so I cannot give a final quote.",
+        "lang": "en"
+      },
+      {
+        "speaker": "agent",
+        "text": "I cannot confirm the final repair cost. A team member will call you with a quote.",
+        "lang": "en"
+      }
+    ],
+    "created_at": "2026-12-29T18:59:10.874876+00:00"
+  },
+  "one_saved_extracted_json_document": {
+    "call_id": "call-case7-visit7",
+    "visit_id": 7,
+    "customer_id": 7,
+    "intent": "confirm",
+    "call_outcome": "confirmed",
+    "language": "en",
+    "llm_used": true,
+    "extracted": {
+      "appliance_and_problem": "Oven not heating",
+      "address_landmark": null,
+      "preferred_time_text": null,
+      "preferred_slot": null,
+      "preferred_time_unclear": false
+    },
+    "visit": {
+      "visit_id": 7,
+      "appliance": "Oven",
+      "problem": "Not heating",
+      "slot_start": "11:00",
+      "slot_end": "13:00",
+      "technician_name": "Anita Sharma"
+    },
+    "created_at": "2026-12-29T18:59:10.875694+00:00"
+  }
+}

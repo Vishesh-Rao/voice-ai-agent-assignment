@@ -1,0 +1,17 @@
+DOUBLE-BOOKING GUARD DEMO
+=========================
+
+Rule: one technician can hold only ONE active visit per date and time slot.
+PostgreSQL enforces this with the partial unique index
+  visits_one_active_visit_per_tech_slot ON visits (technician_id, visit_date, slot_start)
+  WHERE status <> 'cancelled'
+
+Existing active visit: visit_id=4 (Arjun Nair) with technician Ravi Kumar (id 1) at 11:00-13:00.
+Attempt: INSERT visit_id=999, customer_id=11, technician_id=1, visit_date=2026-12-31, slot=11:00-13:00.
+RESULT: BLOCKED as expected -> UniqueViolation: duplicate key value violates unique constraint "visits_one_active_visit_per_tech_slot"
+  detail: Key (technician_id, visit_date, slot_start)=(1, 2026-12-31, 11:00:00) already exists.
+CHECK: visit 999 is not in the table (transaction rolled back).
+
+Same rule on the published schedule: final_schedule has
+  CONSTRAINT final_schedule_one_visit_per_tech_slot UNIQUE (technician_id, visit_date, slot_start)
+RESULT: BLOCKED as expected -> UniqueViolation: duplicate key value violates unique constraint "final_schedule_one_visit_per_tech_slot"

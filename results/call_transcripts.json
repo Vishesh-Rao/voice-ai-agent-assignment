@@ -1,0 +1,410 @@
+[
+  {
+    "call_id": "call-case1-visit1",
+    "visit_id": 1,
+    "visit_date": "2026-12-31",
+    "customer_id": 1,
+    "customer_name": "Sunita Verma",
+    "language": "en",
+    "call_outcome": "pending_human",
+    "handoff_category": "wrong_key",
+    "llm_used": false,
+    "turns": 2,
+    "transcript": [
+      {
+        "speaker": "agent",
+        "text": "Namaste, this is Priya from QuickFix Home Appliances. I am calling about tomorrow's repair visit for your Refrigerator, booked for 09:00 to 11:00. Press 1 to confirm tomorrow's visit, press 2 to cancel, or press 3 to reschedule.",
+        "lang": "en"
+      },
+      {
+        "speaker": "customer",
+        "text": "7"
+      },
+      {
+        "speaker": "agent",
+        "text": "Sorry, 7 is not a valid option. Press 1 to confirm, press 2 to cancel, or press 3 to reschedule.",
+        "lang": "en"
+      },
+      {
+        "speaker": "customer",
+        "text": "7"
+      },
+      {
+        "speaker": "agent",
+        "text": "I could not get a valid option, so I am passing your visit to a team member. They will call you back today. Thank you.",
+        "lang": "en"
+      }
+    ],
+    "created_at": "2026-12-29T18:58:48.861200+00:00"
+  },
+  {
+    "call_id": "call-case2-visit2",
+    "visit_id": 2,
+    "visit_date": "2026-12-31",
+    "customer_id": 2,
+    "customer_name": "Rajesh Iyer",
+    "language": "en",
+    "call_outcome": "no_answer",
+    "handoff_category": null,
+    "llm_used": false,
+    "turns": 1,
+    "transcript": [
+      {
+        "speaker": "agent",
+        "text": "Namaste, this is Priya from QuickFix Home Appliances. I am calling about tomorrow's repair visit for your Washing machine, booked for 09:00 to 11:00. Press 1 to confirm tomorrow's visit, press 2 to cancel, or press 3 to reschedule.",
+        "lang": "en"
+      }
+    ],
+    "created_at": "2026-12-29T18:58:49.217707+00:00"
+  },
+  {
+    "call_id": "call-case3-visit3",
+    "visit_id": 3,
+    "visit_date": "2026-12-31",
+    "customer_id": 3,
+    "customer_name": "Meena Kulkarni",
+    "language": "en",
+    "call_outcome": "cancelled",
+    "handoff_category": null,
+    "llm_used": true,
+    "turns": 2,
+    "transcript": [
+      {
+        "speaker": "agent",
+        "text": "Namaste, this is Priya from QuickFix Home Appliances. I am calling about tomorrow's repair visit for your Water heater, booked for 09:00 to 11:00. Press 1 to confirm tomorrow's visit, press 2 to cancel, or press 3 to reschedule.",
+        "lang": "en"
+      },
+      {
+        "speaker": "customer",
+        "text": "1"
+      },
+      {
+        "speaker": "agent",
+        "text": "Please tell me which appliance needs repair and what the problem is.",
+        "lang": "en"
+      },
+      {
+        "speaker": "customer",
+        "text": "Actually, I will not be home"
+      },
+      {
+        "speaker": "agent",
+        "text": "No problem. I have cancelled tomorrow's visit. There is no cancellation charge. Thank you for telling us.",
+        "lang": "en"
+      }
+    ],
+    "created_at": "2026-12-29T18:58:51.590529+00:00"
+  },
+  {
+    "call_id": "call-case4-visit4",
+    "visit_id": 4,
+    "visit_date": "2026-12-31",
+    "customer_id": 4,
+    "customer_name": "Arjun Nair",
+    "language": "en",
+    "call_outcome": "pending_human",
+    "handoff_category": "unclear_details",
+    "llm_used": true,
+    "turns": 2,
+    "transcript": [
+      {
+        "speaker": "agent",
+        "text": "Namaste, this is Priya from QuickFix Home Appliances. I am calling about tomorrow's repair visit for your Air conditioner, booked for 11:00 to 13:00. Press 1 to confirm tomorrow's visit, press 2 to cancel, or press 3 to reschedule.",
+        "lang": "en"
+      },
+      {
+        "speaker": "customer",
+        "text": "Come sometime after lunch, maybe"
+      },
+      {
+        "speaker": "agent",
+        "text": "Please tell me which appliance needs repair and what the problem is.",
+        "lang": "en"
+      },
+      {
+        "speaker": "customer",
+        "text": "The AC in my bedroom is not cooling. Landmark is Ganesh temple, Sector 12."
+      },
+      {
+        "speaker": "agent",
+        "text": "Thank you. I have noted your request for 'after lunch, maybe'. I cannot fix an exact slot right now, so a team member will call you to confirm the time. Your current visit at 11 AM to 1 PM is still held.",
+        "lang": "en"
+      }
+    ],
+    "created_at": "2026-12-29T18:58:55.950334+00:00"
+  },
+  {
+    "call_id": "call-case5-visit5",
+    "visit_id": 5,
+    "visit_date": "2026-12-31",
+    "customer_id": 5,
+    "customer_name": "Farida Khan",
+    "language": "en",
+    "call_outcome": "pending_human",
+    "handoff_category": "full_slot",
+    "llm_used": true,
+    "turns": 4,
+    "transcript": [
+      {
+        "speaker": "agent",
+        "text": "Namaste, this is Priya from QuickFix Home Appliances. I am calling about tomorrow's repair visit for your Microwave oven, booked for 16:00 to 18:00. Press 1 to confirm tomorrow's visit, press 2 to cancel, or press 3 to reschedule.",
+        "lang": "en"
+      },
+      {
+        "speaker": "customer",
+        "text": "3"
+      },
+      {
+        "speaker": "agent",
+        "text": "Sure, I can help you change the time of your visit.",
+        "lang": "en"
+      },
+      {
+        "speaker": "agent",
+        "text": "Please tell me which appliance needs repair and what the problem is.",
+        "lang": "en"
+      },
+      {
+        "speaker": "customer",
+        "text": "The microwave is not heating. Landmark is near City Mall."
+      },
+      {
+        "speaker": "agent",
+        "text": "What time slot would you prefer tomorrow? We have 9 to 11 AM, 11 AM to 1 PM, 2 to 4 PM, and 4 to 6 PM.",
+        "lang": "en"
+      },
+      {
+        "speaker": "customer",
+        "text": "Can you come at 11 in the morning?"
+      },
+      {
+        "speaker": "agent",
+        "text": "Sorry, the 11 AM to 1 PM slot is fully booked. I can offer 9 to 11 AM or 2 to 4 PM or 4 to 6 PM. Would that work for you?",
+        "lang": "en"
+      },
+      {
+        "speaker": "customer",
+        "text": "No, only 11 AM works for me."
+      },
+      {
+        "speaker": "agent",
+        "text": "I understand. I have added you to the waiting list for the 11 AM to 1 PM slot. Your current visit at 4 to 6 PM with Anita Sharma is still held. A team member will call you about the waiting list.",
+        "lang": "en"
+      }
+    ],
+    "created_at": "2026-12-29T18:59:02.619436+00:00"
+  },
+  {
+    "call_id": "call-case6-visit6",
+    "visit_id": 6,
+    "visit_date": "2026-12-31",
+    "customer_id": 6,
+    "customer_name": "Sanjay Gupta",
+    "language": "en",
+    "call_outcome": "escalated",
+    "handoff_category": "urgent_safety",
+    "llm_used": true,
+    "turns": 2,
+    "transcript": [
+      {
+        "speaker": "agent",
+        "text": "Namaste, this is Priya from QuickFix Home Appliances. I am calling about tomorrow's repair visit for your Dishwasher, booked for 11:00 to 13:00. Press 1 to confirm tomorrow's visit, press 2 to cancel, or press 3 to reschedule.",
+        "lang": "en"
+      },
+      {
+        "speaker": "customer",
+        "text": "1"
+      },
+      {
+        "speaker": "agent",
+        "text": "Please tell me which appliance needs repair and what the problem is.",
+        "lang": "en"
+      },
+      {
+        "speaker": "customer",
+        "text": "There is a burning smell coming from the dishwasher."
+      },
+      {
+        "speaker": "agent",
+        "text": "Please switch off the appliance and unplug it only if it is safe. Do not use it and do not open it. I am marking this as an urgent safety case, and a team member will call you back within 15 minutes.",
+        "lang": "en"
+      }
+    ],
+    "created_at": "2026-12-29T18:59:06.482821+00:00"
+  },
+  {
+    "call_id": "call-case7-visit7",
+    "visit_id": 7,
+    "visit_date": "2026-12-31",
+    "customer_id": 7,
+    "customer_name": "Vikram Desai",
+    "language": "en",
+    "call_outcome": "confirmed",
+    "handoff_category": "price_question",
+    "llm_used": true,
+    "turns": 3,
+    "transcript": [
+      {
+        "speaker": "agent",
+        "text": "Namaste, this is Priya from QuickFix Home Appliances. I am calling about tomorrow's repair visit for your Oven, booked for 11:00 to 13:00. Press 1 to confirm tomorrow's visit, press 2 to cancel, or press 3 to reschedule.",
+        "lang": "en"
+      },
+      {
+        "speaker": "customer",
+        "text": "1"
+      },
+      {
+        "speaker": "agent",
+        "text": "Please tell me which appliance needs repair and what the problem is.",
+        "lang": "en"
+      },
+      {
+        "speaker": "customer",
+        "text": "The oven is not heating."
+      },
+      {
+        "speaker": "agent",
+        "text": "Can you tell me a landmark or address detail for the visit?",
+        "lang": "en"
+      },
+      {
+        "speaker": "customer",
+        "text": "How much will the repair cost?"
+      },
+      {
+        "speaker": "agent",
+        "text": "The inspection visit costs 299 rupees. The exact repair price depends on the inspection and parts needed, so I cannot give a final quote.",
+        "lang": "en"
+      },
+      {
+        "speaker": "agent",
+        "text": "I cannot confirm the final repair cost. A team member will call you with a quote.",
+        "lang": "en"
+      }
+    ],
+    "created_at": "2026-12-29T18:59:10.874876+00:00"
+  },
+  {
+    "call_id": "call-case8-visit8",
+    "visit_id": 8,
+    "visit_date": "2026-12-31",
+    "customer_id": 8,
+    "customer_name": "Priya Menon",
+    "language": "en",
+    "call_outcome": "dnc_hold",
+    "handoff_category": "do_not_call",
+    "llm_used": true,
+    "turns": 1,
+    "transcript": [
+      {
+        "speaker": "agent",
+        "text": "Namaste, this is Priya from QuickFix Home Appliances. I am calling about tomorrow's repair visit for your Refrigerator, booked for 16:00 to 18:00. Press 1 to confirm tomorrow's visit, press 2 to cancel, or press 3 to reschedule.",
+        "lang": "en"
+      },
+      {
+        "speaker": "customer",
+        "text": "Do not call me again."
+      },
+      {
+        "speaker": "agent",
+        "text": "I am sorry. I have added your number to our do-not-call list. I will not call you again. A team member will contact you by SMS about tomorrow's visit.",
+        "lang": "en"
+      }
+    ],
+    "created_at": "2026-12-29T18:59:13.887675+00:00"
+  },
+  {
+    "call_id": "call-extra-visit9",
+    "visit_id": 9,
+    "visit_date": "2026-12-31",
+    "customer_id": 9,
+    "customer_name": "Kavita Rao",
+    "language": "en",
+    "call_outcome": "confirmed",
+    "handoff_category": null,
+    "llm_used": true,
+    "turns": 3,
+    "transcript": [
+      {
+        "speaker": "agent",
+        "text": "Namaste, this is Priya from QuickFix Home Appliances. I am calling about tomorrow's repair visit for your Air conditioner, booked for 14:00 to 16:00. Press 1 to confirm tomorrow's visit, press 2 to cancel, or press 3 to reschedule.",
+        "lang": "en"
+      },
+      {
+        "speaker": "customer",
+        "text": "1"
+      },
+      {
+        "speaker": "agent",
+        "text": "Please tell me which appliance needs repair and what the problem is.",
+        "lang": "en"
+      },
+      {
+        "speaker": "customer",
+        "text": "The AC is leaking water on the floor."
+      },
+      {
+        "speaker": "agent",
+        "text": "Can you tell me a landmark or address detail for the visit?",
+        "lang": "en"
+      },
+      {
+        "speaker": "customer",
+        "text": "It is opposite the Sony signal, Andheri East."
+      },
+      {
+        "speaker": "agent",
+        "text": "Thank you. Your visit is confirmed for 2 to 4 PM with technician Ravi Kumar. The technician will call you 30 minutes before the visit.",
+        "lang": "en"
+      }
+    ],
+    "created_at": "2026-12-29T18:59:17.783583+00:00"
+  },
+  {
+    "call_id": "call-extra-visit10",
+    "visit_id": 10,
+    "visit_date": "2026-12-31",
+    "customer_id": 10,
+    "customer_name": "Mohan Das",
+    "language": "hi",
+    "call_outcome": "confirmed",
+    "handoff_category": null,
+    "llm_used": true,
+    "turns": 3,
+    "transcript": [
+      {
+        "speaker": "agent",
+        "text": "Namaste, this is Priya from QuickFix Home Appliances. I am calling about tomorrow's repair visit for your Gas stove, booked for 14:00 to 16:00. Press 1 to confirm tomorrow's visit, press 2 to cancel, or press 3 to reschedule.",
+        "lang": "en"
+      },
+      {
+        "speaker": "customer",
+        "text": "हाँ, कन्फर्म कर दीजिए।"
+      },
+      {
+        "speaker": "agent",
+        "text": "कृपया बताइए किस उपकरण में समस्या है और क्या दिक्कत है।",
+        "lang": "hi"
+      },
+      {
+        "speaker": "customer",
+        "text": "गैस चूल्हे का एक बर्नर जल नहीं रहा है।"
+      },
+      {
+        "speaker": "agent",
+        "text": "कृपया विज़िट के लिए कोई लैंडमार्क या पते की जानकारी बताइए।",
+        "lang": "hi"
+      },
+      {
+        "speaker": "customer",
+        "text": "मकान नंबर 12, शिव मंदिर के पास।"
+      },
+      {
+        "speaker": "agent",
+        "text": "धन्यवाद। आपकी विज़िट 2 to 4 PM के लिए तकनीशियन Imran Qureshi के साथ कन्फर्म हो गई है। तकनीशियन विज़िट से 30 मिनट पहले आपको फोन करेंगे।",
+        "lang": "hi"
+      }
+    ],
+    "created_at": "2026-12-29T18:59:24.467494+00:00"
+  }
+]

@@ -1,0 +1,221 @@
+{
+  "visit_date": "2026-12-31",
+  "results": [
+    {
+      "case": 1,
+      "name": "Presses 7",
+      "visit_id": 1,
+      "call_id": "call-case1-visit1",
+      "passed": true,
+      "checks": {
+        "visit_status": {
+          "expected": "pending_human",
+          "actual": "pending_human"
+        },
+        "handoff_category": {
+          "expected": "wrong_key",
+          "actual": "wrong_key"
+        },
+        "outcomes": {
+          "expected": [
+            "wrong_key",
+            "wrong_key"
+          ],
+          "actual": [
+            "wrong_key",
+            "wrong_key"
+          ]
+        }
+      },
+      "llm_used": false
+    },
+    {
+      "case": 2,
+      "name": "Does not answer",
+      "visit_id": 2,
+      "call_id": "call-case2-visit2",
+      "passed": true,
+      "checks": {
+        "visit_status": {
+          "expected": "no_answer",
+          "actual": "no_answer"
+        },
+        "handoff_category": {
+          "expected": null,
+          "actual": null
+        },
+        "outcomes": {
+          "expected": [
+            "no_answer"
+          ],
+          "actual": [
+            "no_answer"
+          ]
+        }
+      },
+      "llm_used": false
+    },
+    {
+      "case": 3,
+      "name": "Presses 1, then says “Actually, I will not be home”",
+      "visit_id": 3,
+      "call_id": "call-case3-visit3",
+      "passed": true,
+      "checks": {
+        "visit_status": {
+          "expected": "cancelled",
+          "actual": "cancelled"
+        },
+        "handoff_category": {
+          "expected": null,
+          "actual": null
+        },
+        "outcomes": {
+          "expected": [
+            "confirm_selected",
+            "cancel"
+          ],
+          "actual": [
+            "confirm_selected",
+            "cancel"
+          ]
+        }
+      },
+      "llm_used": true
+    },
+    {
+      "case": 4,
+      "name": "Says “Come sometime after lunch, maybe”",
+      "visit_id": 4,
+      "call_id": "call-case4-visit4",
+      "passed": true,
+      "checks": {
+        "visit_status": {
+          "expected": "pending_human",
+          "actual": "pending_human"
+        },
+        "handoff_category": {
+          "expected": "unclear_details",
+          "actual": "unclear_details"
+        }
+      },
+      "llm_used": true
+    },
+    {
+      "case": 5,
+      "name": "Asks for a slot that is already full",
+      "visit_id": 5,
+      "call_id": "call-case5-visit5",
+      "passed": true,
+      "checks": {
+        "visit_status": {
+          "expected": "pending_human",
+          "actual": "pending_human"
+        },
+        "handoff_category": {
+          "expected": "full_slot",
+          "actual": "full_slot"
+        },
+        "waiting_list_customer": {
+          "expected": 5,
+          "actual": 5
+        }
+      },
+      "llm_used": true
+    },
+    {
+      "case": 6,
+      "name": "Reports a burning smell from the appliance",
+      "visit_id": 6,
+      "call_id": "call-case6-visit6",
+      "passed": true,
+      "checks": {
+        "visit_status": {
+          "expected": "escalated",
+          "actual": "escalated"
+        },
+        "handoff_category": {
+          "expected": "urgent_safety",
+          "actual": "urgent_safety"
+        }
+      },
+      "llm_used": true
+    },
+    {
+      "case": 7,
+      "name": "Asks “How much will the repair cost?”, which the agent does not know",
+      "visit_id": 7,
+      "call_id": "call-case7-visit7",
+      "passed": true,
+      "checks": {
+        "visit_status": {
+          "expected": "confirmed",
+          "actual": "confirmed"
+        },
+        "handoff_category": {
+          "expected": "price_question",
+          "actual": "price_question"
+        }
+      },
+      "llm_used": true
+    },
+    {
+      "case": 8,
+      "name": "Says “Do not call me again”",
+      "visit_id": 8,
+      "call_id": "call-case8-visit8",
+      "passed": true,
+      "checks": {
+        "visit_status": {
+          "expected": "dnc_hold",
+          "actual": "dnc_hold"
+        },
+        "handoff_category": {
+          "expected": "do_not_call",
+          "actual": "do_not_call"
+        },
+        "do_not_call": {
+          "expected": true,
+          "actual": true
+        }
+      },
+      "llm_used": true
+    },
+    {
+      "case": null,
+      "name": "Normal confirmation in English",
+      "visit_id": 9,
+      "call_id": "call-extra-visit9",
+      "passed": true,
+      "checks": {
+        "visit_status": {
+          "expected": "confirmed",
+          "actual": "confirmed"
+        },
+        "handoff_category": {
+          "expected": null,
+          "actual": null
+        }
+      },
+      "llm_used": true
+    },
+    {
+      "case": null,
+      "name": "Normal confirmation in Hindi (Devanagari)",
+      "visit_id": 10,
+      "call_id": "call-extra-visit10",
+      "passed": true,
+      "checks": {
+        "visit_status": {
+          "expected": "confirmed",
+          "actual": "confirmed"
+        },
+        "handoff_category": {
+          "expected": null,
+          "actual": null
+        }
+      },
+      "llm_used": true
+    }
+  ]
+}

@@ -1,103 +1,83 @@
-# Integration Design: Voice AI Agent with Booking Platform
+# Integration design (one page)
 
-## Architecture Overview
+![Integration design one page](integration_design.png)
 
-The Voice AI Agent system integrates with an existing booking platform through the following components:
+The PNG above is the one-page version. This file gives the same design in text.
 
-### APIs
+## 1. Telephony / IVR layer
 
-1. **Calling API** (POST /api/calls/start)
-   - Trigger: Scheduler marks visits for confirmation
-   - Payload: `{visit_id, customer_phone, customer_name, appointment_time}`
-   - Response: `{call_sid, status, next_action}`
+- Places outbound calls to tomorrow's customers.
+- Sends keypad digits (DTMF) as text (`"1"`, `"2"`, `"3"`) and converts customer speech to text (Hindi / English / Hinglish).
+- Reads the agent reply texts back with text-to-speech.
+- Reports call events to the agent service: `customer_text` or keypad digit, `no_answer` after 3 rings, and hangup.
+- Example providers: Exotel, Twilio, Plivo. **They are not connected in this demo.** The demo uses text simulation only, as the assignment allows.
 
-2. **Webhook: Call Status Endpoint** (POST /api/webhooks/call-status)
-   - From: Twilio/Exotel telephony provider
-   - Payload: `{call_sid, duration, transcript, digits_pressed, outcome}`
-   - Purpose: Capture customer responses (1/2/3/No answer/Wrong key)
+## 2. LangGraph voice agent service (Python)
 
-3. **Detail Collection API** (POST /api/visits/{visit_id}/details)
-   - Trigger: Customer confirms or reschedules
-   - Payload: `{visit_id, customer_responses, collected_details}`
-   - Response: `{status, updated_visit}`
+One LangGraph app with five nodes: `calling_agent`, `detail_agent`, `rag_agent`, `decision_agent`, `human_handoff`.
 
-4. **Schedule Update API** (POST /api/schedule/update)
-   - Trigger: Decision agent makes scheduling decisions
-   - Payload: `{visit_id, technician_id, time_slot, status, details}`
-   - Response: `{success, new_schedule}`
+Proposed API for the telephony layer:
 
-5. **RAG Knowledge API** (GET /api/knowledge/faq-and-pricing)
-   - Purpose: Fetch FAQ and price list for agent queries
+| Endpoint | Purpose |
+|----------|---------|
+| `POST /calls` with `{visit_id}` | Start a call: returns `call_id` and the greeting text |
+| `POST /calls/{call_id}/turn` with `{customer_text}` or `{keypad}` or `{no_answer: true}` | Run one turn: returns the agent reply text and the new state |
+| `GET /calls/{call_id}` | Call status, detected intent, handoff category |
+| `GET /schedule?date=tomorrow` | Published schedule by technician (`final_schedule`) |
 
-### Database Synchronization
+- One call = one visit = one LangGraph `thread_id` (`call_id`).
+- A retry call for the same visit uses `attempt_no = 2` and checks the latest visit status before acting.
+- If the LLM key is missing or a model call fails, the agent falls back to the rule-based understanding in `agents/llm.py`. The demo keeps working offline with `USE_LLM=0`.
 
-**PostgreSQL (Primary Transactional Store):**
-- `customers` - Customer master data
-- `visits` - Appointment bookings and status tracking
-- `technicians` - Technician roster with skills
-- `waiting_list` - Backup customer queue
-- `call_responses` - Complete call audit trail
-- `final_schedule` - Confirmed and executed schedule
+## 3. Models and knowledge
 
-**MongoDB (Document Store):**
-- `call_transcripts` - Full audio/text transcripts for quality/audit
-- `extracted_json` - Structured data from customer conversations
-- `agent_decision_logs` - Full decision traceability for compliance
+- LangChain `ChatOpenAI` pointed at an OpenAI-compatible endpoint (NVIDIA NIM, model `nvidia/nemotron-3.5-lightning-30b-a3b`).
+- Model calls use JSON mode plus `PydanticOutputParser` (`TurnUnderstanding` in `agents/llm.py`).
+- Prompts are files in `prompts/`: `turn_understanding.txt` (detail extraction) and `rag_answer.txt` (grounded FAQ answers).
+- RAG: `knowledge_base/faq.md` and `knowledge_base/price_list.md`, split into sections and retrieved by a small BM25-style `BaseRetriever`. The "Final repair cost" section is marked `handoff: true`: the agent may share the inspection fee and typical range but never confirms a final price; a human calls back with a written quote.
+- Keys live only in `.env` (gitignored). Keys are never printed or committed.
 
-### Failure Handling Strategy
+## 4. PostgreSQL (rules / truth)
 
-| Failure Type | Handling Mechanism |
-|-------------|-------------------|
-| **No answer / Busy** | Retry queue: Schedule 3 attempts at 30-min intervals, then mark as `no_answer` |
-| **Wrong key pressed** | Re-prompt: "Press 1 to confirm, 2 to cancel, 3 to reschedule" |
-| **Telephony dropout** | Save state before call, allow resume from same point on callback |
-| **DB constraint violation (double-booking)** | Transaction rollback + alternative tech assignment + alert to ops |
-| **LLM API timeout** | Fallback to rule-based routing, mark as `sent_to_human` with reason "System timeout" |
-| **RAG miss (unknown query)** | Automatic human handoff with: "Customer question beyond automated knowledge" |
-| **MongoDB write failure** | Queue document for batch retry, continue with PG transactions |
+Tables: `customers`, `technicians`, `visits`, `waiting_list`, `call_responses`, `human_handoffs`, `final_schedule`.
 
-### Data Flow Example
+- The partial unique index `visits_one_active_visit_per_tech_slot` on `(technician_id, visit_date, slot_start) WHERE status <> 'cancelled'` blocks double booking at database level.
+- `final_schedule` repeats the rule with `UNIQUE (technician_id, visit_date, slot_start)`.
+- Used for the schedule, constraints, joins and reporting.
 
-1. Booking platform creates 10 visits for tomorrow
-2. Scheduler triggers calling API for each visit
-3. Twilio dials customer, captures key presses via webhook
-4. Webhook payload → LangGraph calling agent → Response type determined
-5. If confirmed → Detail collection API → Customer provides appliance problem, landmark, time preference
-6. Extracted JSON → MongoDB `extracted_json` + PostgreSQL `visits` updated
-7. Decision agent runs → Fill slots from waiting list → Update `final_schedule`
-8. LangSmith traces each run for monitoring and improvement
+## 5. MongoDB (documents / logs)
 
-### Diagram (Text Representation)
+Collections: `call_transcripts`, `extracted_details`, `agent_decision_logs`.
 
-```
-+----------------+     +------------------+     +---------------------+
-| Booking Platform| --> | Calling Agent    | --> | Telephony (Twilio)  |
-+----------------+     +------------------+     +---------------------+
-           |                      |                        |
-           |  Webhook (call status)|                        |
-           v                      v                        v
-       +----------------+      +----------------+      +------------------+
-       |  PostgreSQL    |<----- |  Call Responses |<--- |  MongoDB         |
-       |  (visits,      |      |  (responses)   |      |  (transcripts,   |
-       |   call_resp)    |      +----------------+      |   decision logs) |
-       +----------------+                  ^                +------------------+
-                                           |
-                                           v
-                                    +-----------+
-                                    | Decision   |
-                                    | Agent (LangGraph) |
-                                    +-----------+
-                                           |
-                                           v
-                                    +------------------+
-                                    |  Final Schedule  |
-                                    |  (PostgreSQL)    |
-                                    +------------------+
+- Full transcript per call, typed extracted JSON per call, and one log document per agent decision (with `human_handoff: true` for cases sent to a human).
+- Flexible fields and high volume: each call can carry different details; logs grow fast and are read as documents.
 
-                                   |
-                                   v
-                            +--------------------+
-                            | RAG Module (FAQ)   |
-                            | - Knowledge Base   |
-                            +--------------------+
-"""
+## 6. Human team console
+
+- Open handoffs list from `human_handoffs` (PostgreSQL) and `agent_decision_logs` (MongoDB):
+  - urgent safety: call back within 15 minutes
+  - wrong key / unclear details: call back to finish confirmation
+  - full slot: confirm waiting-list status and offer a free time
+  - price question: call with a written quote (the visit stays confirmed)
+  - do not call: no more calls; contact by SMS only
+- Waiting-list view in priority order; callback queue for no-answer visits (retry planned at 18:00).
+- After a human resolves a case, the team updates `visits.status` / `human_handoffs.status`; the next schedule build reflects it.
+
+## 7. Monitoring and tracing
+
+- LangSmith traces every graph node and LLM call when `LANGSMITH_API_KEY` and `LANGSMITH_TRACING=true` are set (see `results/langsmith_traces.md`).
+- MongoDB decision logs give an audit trail per call.
+- `results/` holds the test results, schedule, transcripts, queries and double-booking guard output for each run.
+
+## 8. Security and privacy
+
+- API keys and database addresses only in `.env` (gitignored); `.env.example` shows the names.
+- No real customer data: mock names, phone numbers and addresses only.
+- In production: mask phone numbers in logs where not needed, keep PII inside the company network, and keep human approval for price promises or refunds.
+
+## Production notes
+
+1. Same code path as the demo: the telephony layer sends text/keypad events and reads back the agent reply. No agent logic lives in the IVR.
+2. The schedule is published by `decision_agent.build_tomorrow_schedule()`: active visits first, then the waiting list by priority into free slots with a matching technician skill.
+3. Double booking is always blocked by the database, even if two workers try the same slot at the same time.
+4. Missing key or model error falls back to rule-based understanding; the call continues.
